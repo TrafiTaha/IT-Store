@@ -1,0 +1,131 @@
+.banner-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 73, 6, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--techguru-base, #ff4906);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.banner-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #ff4906;
+  font-size: 18px;
+  text-align: center;
+  padding: 20px;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 800px;
+}
+
+.banner-one__text {
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 30px;
+  max-width: 650px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  line-height: 1.6;
+}
+
+.banner-one__title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  line-height: 1.2;
+}
+
+.banner-one__subtitle {
+  font-size: 36px;
+  font-weight: 600;
+  color: #ff4906;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.banner-one__bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  opacity: 0.7;
+}
+
+.banner-one__bg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+}
+
+.banner-one__shape-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top right, rgba(255, 73, 6, 0.15) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.banner-one {
+  position: relative;
+  padding: 200px 0 150px;
+  overflow: hidden;
+  background-color: #000;
+  z-index: 1;
+}
+
+.banner-one__inner {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 300px;
+}
+
+.banner-one__btn-box {
+  margin-top: 10px;
+}
+
+.banner-one__btn-box .thm-btn {
+  padding: 12px 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.banner-one__btn-box .thm-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 73, 6, 0.3);
+}

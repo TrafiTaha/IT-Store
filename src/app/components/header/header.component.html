@@ -1,0 +1,141 @@
+<!-- Search Bar -->
+<div class="search-bar" [ngClass]="{'active': searchOpen}">
+    <div class="search-bar-overlay" (click)="closeSearch($event)"></div>
+    <div class="search-bar-container">
+        <form>
+            <div class="search-input-group">
+                <button type="button" class="search-icon" aria-label="Search" title="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <input type="search" [formControl]="searchQuery" placeholder="Search Here" required>
+                <button type="button" class="close-search" (click)="closeSearch($event)" aria-label="Close search" title="Close search">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Search Results Container -->
+        <div class="search-results" *ngIf="searchResults.length > 0 || (searchQuery.value && !isSearching && searchResults.length === 0) || isSearching">
+            <!-- Results List -->
+            <div class="search-results-list" *ngIf="searchResults.length > 0">
+                <div class="search-result-item" *ngFor="let result of searchResults" (click)="navigateToResult(result.path)">
+                    <div class="search-result-image" *ngIf="result.image">
+                        <img [src]="result.image" [alt]="result.title" [title]="result.title">
+                    </div>
+                    <div class="search-result-content">
+                        <h5>{{ result.title }}</h5>
+                        <p>{{ result.content | slice:0:60 }}{{ result.content.length > 60 ? '...' : '' }}</p>
+                        <span class="search-result-price" *ngIf="result.type === 'product' && result.price">
+                            {{ result.price | currency }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="search-no-results" *ngIf="searchQuery.value && !isSearching && searchResults.length === 0">
+                <p>No results found for "{{ searchQuery.value }}"</p>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="search-loading" *ngIf="isSearching">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<header class="main-header" [ngClass]="{'sticky-header': isScrolled}">
+    <nav class="main-menu">
+        <div class="main-menu__wrapper">
+            <div class="container">
+                <div class="main-menu__wrapper-inner">
+                    <div class="main-menu__left">
+                        <div class="main-menu__logo">
+                            <a routerLink="/home" aria-label="TechGuru Home">
+                                <img src="assets/images/resources/logo-1.png" alt="TechGuru">
+                            </a>
+                        </div>
+                    </div>
+                    <div class="main-menu__main-menu-box">
+                        <button type="button" class="mobile-nav__toggler" aria-label="Toggle mobile menu" (click)="toggleMobileMenu()">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <ul class="main-menu__list one-page-scroll-menu" [ngClass]="{'show': mobileMenuOpen}">
+                            <li class="scrollToLink" routerLinkActive="current" [routerLinkActiveOptions]="{exact: true}">
+                                <a routerLink="/home">
+                                    <i class="fas fa-home mr-1"></i> Home
+                                </a>
+                            </li>
+                            <li class="scrollToLink" routerLinkActive="current">
+                                <a routerLink="/about">
+                                    <i class="fas fa-info-circle mr-1"></i> About
+                                </a>
+                            </li>
+                            <li class="scrollToLink" routerLinkActive="current">
+                                <a routerLink="/services">
+                                    <i class="fas fa-cogs mr-1"></i> Services
+                                </a>
+                            </li>
+                            <li class="scrollToLink" routerLinkActive="current">
+                                <a routerLink="/testimonial">
+                                    <i class="fas fa-quote-right mr-1"></i> Testimonial
+                                </a>
+                            </li>
+                            <li class="scrollToLink" routerLinkActive="current">
+                                <a routerLink="/portfolio">
+                                    <i class="fas fa-briefcase mr-1"></i> Portfolio
+                                </a>
+                            </li>
+                            <li class="scrollToLink" routerLinkActive="current">
+                                <a routerLink="/contact">
+                                    <i class="fas fa-envelope mr-1"></i> Contact
+                                </a>
+                            </li>
+                            <li class="scrollToLink" *ngIf="!isLoggedIn" routerLinkActive="current">
+                                <a routerLink="/login">
+                                    <i class="fas fa-sign-in-alt mr-1"></i> Login
+                                </a>
+                            </li>
+                            <li class="scrollToLink" *ngIf="!isLoggedIn" routerLinkActive="current">
+                                <a routerLink="/signup">
+                                    <i class="fas fa-user-plus mr-1"></i> Signup
+                                </a>
+                            </li>
+                            <li class="scrollToLink" *ngIf="isLoggedIn">
+                                <a href="javascript:void(0)" (click)="logout()">
+                                    <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                                </a>
+                            </li>
+                            <li class="scrollToLink" *ngIf="isAdmin" routerLinkActive="current">
+                                <a routerLink="/admin">
+                                    <i class="fas fa-tachometer-alt mr-1"></i> Dashboard
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="main-menu__right">
+                        <!-- Search Icon -->
+                        <div class="main-menu__search-box">
+                            <button type="button" class="search-toggle" aria-label="Search" title="Search" (click)="toggleSearch($event)">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+
+                        <!-- Cart Icon -->
+                        <div class="main-menu__cart-box">
+                            <a routerLink="/cart" class="cart-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                                <ng-container *ngIf="cartItemCount$ | async as count">
+                                    <span *ngIf="count > 0" class="cart-count">{{ count }}</span>
+                                </ng-container>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+

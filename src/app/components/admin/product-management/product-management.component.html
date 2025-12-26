@@ -1,0 +1,275 @@
+<div class="product-management-container">
+    <div class="admin-header">
+        <div class="d-flex align-items-center">
+            <button type="button" class="btn btn-return me-3" routerLink="/admin">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </button>
+            <div>
+                <h1>Product Management</h1>
+                <p>Add, edit, and delete IT products in your store</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div class="alert alert-success" *ngIf="success">
+        <i class="fas fa-check-circle"></i> {{ success }}
+        <button type="button" class="close-btn" (click)="success = ''">×</button>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="error">
+        <i class="fas fa-exclamation-circle"></i> {{ error }}
+        <button type="button" class="close-btn" (click)="error = ''">×</button>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-container" *ngIf="loading">
+        <div class="loading-spinner"></div>
+        <p>Loading products...</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <button type="button" class="btn btn-primary" (click)="toggleForm()">
+            <i class="fas" [ngClass]="showForm ? 'fa-times' : 'fa-plus'"></i>
+            {{ showForm ? (editMode ? 'Cancel Edit' : 'Cancel') : 'Add New Product' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="loadProducts()">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+    </div>
+
+    <!-- Product Form -->
+    <div class="product-form-container" *ngIf="showForm">
+        <h2>{{ editMode ? 'Edit Product' : 'Add New Product' }}</h2>
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="name">Product Name*</label>
+                    <input type="text" id="name" formControlName="name" class="form-control"
+                           [ngClass]="{'is-invalid': productForm.get('name')?.invalid && productForm.get('name')?.touched}">
+                    <div class="invalid-feedback" *ngIf="productForm.get('name')?.errors?.['required'] && productForm.get('name')?.touched">
+                        Product name is required
+                    </div>
+                    <div class="invalid-feedback" *ngIf="productForm.get('name')?.errors?.['minlength'] && productForm.get('name')?.touched">
+                        Product name must be at least 3 characters
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="category">Category*</label>
+                    <div class="input-group">
+                        <input type="text" id="category" formControlName="category" class="form-control" list="categoryList"
+                               [ngClass]="{'is-invalid': productForm.get('category')?.invalid && productForm.get('category')?.touched}">
+                        <datalist id="categoryList">
+                            <option *ngFor="let category of categories" [value]="category">
+                        </datalist>
+                    </div>
+                    <div class="invalid-feedback" *ngIf="productForm.get('category')?.errors?.['required'] && productForm.get('category')?.touched">
+                        Category is required
+                    </div>
+                    <small class="form-text text-muted">You can select an existing category or create a new one</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description*</label>
+                <textarea id="description" formControlName="description" class="form-control" rows="3"
+                          [ngClass]="{'is-invalid': productForm.get('description')?.invalid && productForm.get('description')?.touched}"></textarea>
+                <div class="invalid-feedback" *ngIf="productForm.get('description')?.errors?.['required'] && productForm.get('description')?.touched">
+                    Description is required
+                </div>
+                <div class="invalid-feedback" *ngIf="productForm.get('description')?.errors?.['minlength'] && productForm.get('description')?.touched">
+                    Description must be at least 10 characters
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <label for="price">Price ($)*</label>
+                    <input type="number" id="price" formControlName="price" class="form-control" min="0" step="0.01"
+                           [ngClass]="{'is-invalid': productForm.get('price')?.invalid && productForm.get('price')?.touched}">
+                    <div class="invalid-feedback" *ngIf="productForm.get('price')?.errors?.['required'] && productForm.get('price')?.touched">
+                        Price is required
+                    </div>
+                    <div class="invalid-feedback" *ngIf="productForm.get('price')?.errors?.['min'] && productForm.get('price')?.touched">
+                        Price cannot be negative
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="discountPrice">Discount Price ($)</label>
+                    <input type="number" id="discountPrice" formControlName="discountPrice" class="form-control" min="0" step="0.01">
+                    <small class="form-text text-muted">Leave empty if there's no discount</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Image URL*</label>
+                <input type="text" id="image" formControlName="image" class="form-control"
+                       [ngClass]="{'is-invalid': productForm.get('image')?.invalid && productForm.get('image')?.touched}">
+                <div class="invalid-feedback" *ngIf="productForm.get('image')?.errors?.['required'] && productForm.get('image')?.touched">
+                    Image URL is required
+                </div>
+                <small class="form-text text-muted">Enter a URL for the product image</small>
+            </div>
+
+            <div class="form-group">
+                <label for="features">Features*</label>
+                <textarea id="features" formControlName="features" class="form-control" rows="3"
+                          [ngClass]="{'is-invalid': productForm.get('features')?.invalid && productForm.get('features')?.touched}"></textarea>
+                <div class="invalid-feedback" *ngIf="productForm.get('features')?.errors?.['required'] && productForm.get('features')?.touched">
+                    Features are required
+                </div>
+                <small class="form-text text-muted">Enter features separated by commas (e.g., "16GB RAM, 512GB SSD, 4K Display")</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-4">
+                    <label for="rating">Rating (0-5)</label>
+                    <input type="number" id="rating" formControlName="rating" class="form-control" min="0" max="5" step="0.1"
+                           [ngClass]="{'is-invalid': productForm.get('rating')?.invalid && productForm.get('rating')?.touched}">
+                    <div class="invalid-feedback" *ngIf="productForm.get('rating')?.errors?.['min'] && productForm.get('rating')?.touched">
+                        Rating cannot be less than 0
+                    </div>
+                    <div class="invalid-feedback" *ngIf="productForm.get('rating')?.errors?.['max'] && productForm.get('rating')?.touched">
+                        Rating cannot be more than 5
+                    </div>
+                </div>
+                <div class="form-group col-md-8">
+                    <div class="form-check-inline mt-4">
+                        <input type="checkbox" id="inStock" formControlName="inStock" class="form-check-input">
+                        <label for="inStock" class="form-check-label">In Stock</label>
+                    </div>
+                    <div class="form-check-inline mt-4">
+                        <input type="checkbox" id="bestseller" formControlName="bestseller" class="form-check-input">
+                        <label for="bestseller" class="form-check-label">Bestseller</label>
+                    </div>
+                    <div class="form-check-inline mt-4">
+                        <input type="checkbox" id="new" formControlName="new" class="form-check-input">
+                        <label for="new" class="form-check-label">New Product</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success" [disabled]="productForm.invalid || submitting">
+                    <i class="fas" [ngClass]="submitting ? 'fa-spinner fa-spin' : (editMode ? 'fa-save' : 'fa-plus-circle')"></i>
+                    {{ submitting ? 'Processing...' : (editMode ? 'Update Product' : 'Add Product') }}
+                </button>
+                <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                    <i class="fas fa-times-circle"></i> Cancel
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Products Table -->
+    <div class="products-table-container" *ngIf="!loading && allProducts.length > 0">
+        <div class="table-header">
+            <div class="d-flex align-items-center">
+                <h2>Product List</h2>
+            </div>
+            <div class="table-actions">
+                <button type="button" class="btn btn-refresh" (click)="loadProducts()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-add-new" (click)="toggleForm()">
+                    <i class="fas fa-plus"></i> Add New
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let product of displayedProducts">
+                        <td>
+                            <img [src]="product.image" [alt]="product.name" [title]="product.name" class="product-thumbnail" aria-label="Product image">
+                        </td>
+                        <td>
+                            <strong>{{ product.name }}</strong>
+                            <span class="badge badge-primary ml-2" *ngIf="product.bestseller">Bestseller</span>
+                            <span class="badge badge-success ml-2" *ngIf="product.new">New</span>
+                        </td>
+                        <td>{{ product.category }}</td>
+                        <td>
+                            <span [ngClass]="{'text-danger': product.discountPrice}">
+                                {{ product.discountPrice ? '$' + product.discountPrice : '$' + product.price }}
+                            </span>
+                            <small class="text-muted" *ngIf="product.discountPrice">
+                                <del>${{ product.price }}</del>
+                            </small>
+                        </td>
+                        <td>
+                            <span class="badge" [ngClass]="product.inStock ? 'badge-success' : 'badge-danger'">
+                                {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+                            </span>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-edit me-2" (click)="editProduct(product)" title="Edit product">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button type="button" class="btn btn-sm btn-delete" (click)="deleteProduct(product._id || '')" title="Delete product">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="pagination-container">
+            <div class="pagination-info">
+                Showing {{ pagination.startItem }} to {{ pagination.endItem }} of {{ pagination.totalItems }} products
+            </div>
+            <div class="pagination-size">
+                <label for="pageSize">Items per page:</label>
+                <select id="pageSize" class="form-select" [(ngModel)]="pagination.pageSize" (change)="changePageSize(pagination.pageSize)">
+                    <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+                </select>
+            </div>
+            <div class="pagination-controls">
+                <button type="button" class="btn-page" [disabled]="pagination.currentPage === 1" (click)="changePage(1)" title="First page">
+                    <i class="fas fa-angle-double-left"></i>
+                </button>
+                <button type="button" class="btn-page" [disabled]="pagination.currentPage === 1" (click)="changePage(pagination.currentPage - 1)" title="Previous page">
+                    <i class="fas fa-angle-left"></i>
+                </button>
+
+                <div class="page-numbers">
+                    <button type="button" *ngFor="let page of [].constructor(pagination.totalPages); let i = index"
+                            class="btn-page"
+                            [class.active]="pagination.currentPage === i + 1"
+                            (click)="changePage(i + 1)">
+                        {{ i + 1 }}
+                    </button>
+                </div>
+
+                <button type="button" class="btn-page" [disabled]="pagination.currentPage === pagination.totalPages" (click)="changePage(pagination.currentPage + 1)" title="Next page">
+                    <i class="fas fa-angle-right"></i>
+                </button>
+                <button type="button" class="btn-page" [disabled]="pagination.currentPage === pagination.totalPages" (click)="changePage(pagination.totalPages)" title="Last page">
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Products Message -->
+    <div class="no-products-message" *ngIf="!loading && allProducts.length === 0">
+        <i class="fas fa-box-open"></i>
+        <p>No products found. Add your first product to get started!</p>
+        <button type="button" class="btn btn-primary" (click)="toggleForm()" *ngIf="!showForm">
+            <i class="fas fa-plus"></i> Add New Product
+        </button>
+    </div>
+</div>

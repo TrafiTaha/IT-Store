@@ -1,0 +1,363 @@
+/* Modern Header Styling for TechGuru Template */
+
+/* Main Header Container */
+.main-header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Main Menu Container */
+.main-menu {
+  background-color: rgba(15, 13, 29, 0.95); /* Semi-transparent background */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px); /* Modern blur effect */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Add a subtle gradient overlay */
+.main-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 73, 6, 0.03) 0%, rgba(15, 13, 29, 0) 100%);
+  pointer-events: none;
+}
+
+/* Sticky Header Styles */
+.main-header.sticky-header .main-menu {
+  background-color: rgba(15, 13, 29, 0.98);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.main-header.sticky-header .main-menu__wrapper-inner {
+  height: 70px;
+}
+
+.main-header.sticky-header .main-menu__logo img {
+  transform: scale(0.9);
+}
+
+.main-header.sticky-header .main-menu__list > li > a {
+  padding: 25px 0;
+}
+
+/* Inner Wrapper */
+.main-menu__wrapper-inner {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  transition: all 0.3s ease;
+}
+
+/* Logo Styling */
+.main-menu__logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.main-menu__logo img {
+  max-height: 50px;
+  transition: all 0.3s ease;
+}
+
+.main-menu__logo a {
+  display: flex;
+  align-items: center;
+}
+
+/* Main Menu Box */
+.main-menu__main-menu-box {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  margin-left: 40px;
+}
+
+/* Navigation List */
+.main-menu__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.main-menu__list > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 15px;
+}
+
+/* Navigation Links */
+.main-menu__list > li > a {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 30px 0;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+}
+
+/* Icon styling */
+.main-menu__list > li > a i {
+  margin-right: 6px;
+  font-size: 14px;
+  opacity: 0.9;
+  color: var(--techguru-base);
+  transition: all 0.3s ease;
+}
+
+.main-menu__list > li:hover > a i,
+.main-menu__list > li.current > a i {
+  opacity: 1;
+}
+
+/* Hover and Active States */
+.main-menu__list > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--techguru-base) 0%, #ff7e45 100%);
+  transition: all 0.3s ease;
+  opacity: 0;
+  border-radius: 2px;
+}
+
+.main-menu__list > li:hover > a::after,
+.main-menu__list > li.current > a::after {
+  width: 100%;
+  opacity: 1;
+}
+
+.main-menu__list > li:hover > a,
+.main-menu__list > li.current > a {
+  color: #ffffff;
+}
+
+/* Right Side Elements */
+.main-menu__right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.main-menu__search-box {
+  margin-right: 5px;
+}
+
+/* Search Button */
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--techguru-base) 0%, #ff7e45 100%);
+  color: #ffffff;
+  font-size: 16px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 73, 6, 0.25);
+}
+
+.search-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 73, 6, 0.35);
+}
+
+/* Cart Box Styling */
+.main-menu__cart-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Make sure cart icon is visible */
+.main-menu__cart-box a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 16px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.main-menu__cart-box a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Cart count badge */
+.main-menu__cart-box .cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--techguru-base);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile Menu Toggle */
+.mobile-nav__toggler {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  transition: all 0.3s ease;
+}
+
+.mobile-nav__toggler:hover {
+  color: var(--techguru-base);
+}
+
+/* Responsive Styles */
+@media (max-width: 1199px) {
+  .main-menu__list > li {
+    margin: 0 10px;
+  }
+
+  .main-menu__main-menu-box {
+    margin-left: 20px;
+  }
+}
+
+@media (max-width: 991px) {
+  .main-menu__wrapper-inner {
+    height: 70px;
+  }
+
+  .main-menu__main-menu-box {
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+
+  .mobile-nav__toggler {
+    display: block;
+  }
+
+  .main-menu__list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: rgba(28, 26, 41, 0.98);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .main-menu__list.show {
+    display: flex;
+  }
+
+  .main-menu__list > li {
+    width: 100%;
+    margin: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .main-menu__list > li:last-child {
+    border-bottom: none;
+  }
+
+  .main-menu__list > li > a {
+    padding: 12px 20px;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .main-menu__list > li > a i {
+    width: 20px;
+    text-align: center;
+    margin-right: 10px;
+  }
+
+  .main-menu__list > li > a::before {
+    display: none;
+  }
+
+  .main-menu__list > li.current > a {
+    background-color: rgba(255, 73, 6, 0.1);
+    color: var(--techguru-base);
+  }
+}
+
+@media (max-width: 767px) {
+  .main-menu__wrapper-inner {
+    height: 60px;
+    padding: 0 15px;
+  }
+
+  .main-menu__logo img {
+    max-height: 40px;
+  }
+
+  .search-toggle {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .mobile-nav__toggler {
+    font-size: 20px;
+  }
+}
+
+/* Animation for mobile menu */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-menu__list.show {
+  animation: fadeInDown 0.3s ease forwards;
+}

@@ -1,0 +1,509 @@
+/* Cart Page Styles */
+.cart-page {
+  position: relative;
+  display: block;
+  padding: 120px 0;
+  background-color: var(--techguru-black);
+  color: var(--techguru-white);
+}
+
+/* Empty Cart */
+.empty-cart {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.empty-cart__icon {
+  font-size: 80px;
+  color: var(--techguru-base);
+  margin-bottom: 20px;
+}
+
+.empty-cart__title {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: var(--techguru-white);
+}
+
+.empty-cart__text {
+  font-size: 16px;
+  margin-bottom: 30px;
+  color: var(--techguru-gray);
+}
+
+/* Cart Table */
+.cart-table {
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.cart-table th {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--techguru-white);
+  padding: 15px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.cart-table td {
+  padding: 20px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: middle;
+}
+
+/* Cart Item */
+.cart-item {
+  display: flex;
+  align-items: center;
+}
+
+.cart-item__image {
+  width: 80px;
+  height: 80px;
+  margin-right: 15px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.cart-item__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cart-item__details {
+  flex: 1;
+}
+
+.cart-item__title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--techguru-white);
+}
+
+.cart-item__type {
+  font-size: 14px;
+  color: var(--techguru-gray);
+}
+
+/* Cart Price */
+.cart-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--techguru-white);
+}
+
+/* Cart Quantity */
+.quantity-box {
+  display: flex;
+  align-items: center;
+  max-width: 120px;
+}
+
+.quantity-box input {
+  width: 40px;
+  height: 40px;
+  text-align: center;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--techguru-white);
+  font-size: 16px;
+  margin: 0 5px;
+}
+
+.quantity-minus,
+.quantity-plus {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quantity-minus:hover,
+.quantity-plus:hover {
+  background-color: var(--techguru-base-hover);
+}
+
+/* Cart Total */
+.cart-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--techguru-white);
+}
+
+/* Cart Remove */
+.remove-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 0, 0, 0.2);
+  color: #ff5555;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+  background-color: rgba(255, 0, 0, 0.3);
+}
+
+/* Cart Summary */
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+
+.cart-summary__actions {
+  display: flex;
+  gap: 15px;
+}
+
+.btn-clear-cart,
+.btn-continue-shopping {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-clear-cart i,
+.btn-continue-shopping i {
+  margin-right: 8px;
+}
+
+.btn-clear-cart:hover,
+.btn-continue-shopping:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.cart-summary__total {
+  width: 350px;
+  padding: 25px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.cart-summary__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--techguru-white);
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.cart-summary__row--total {
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 15px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cart-summary__label {
+  color: var(--techguru-gray);
+}
+
+.cart-summary__value {
+  color: var(--techguru-white);
+  font-weight: 600;
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* QR Code Modal */
+.qr-code-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.qr-code-modal__content {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  background-color: var(--techguru-black);
+  border-radius: 10px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.qr-code-modal__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: var(--techguru-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.qr-code-modal__close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.qr-code-modal__title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--techguru-white);
+}
+
+.qr-code-modal__text {
+  font-size: 16px;
+  margin-bottom: 25px;
+  color: var(--techguru-gray);
+}
+
+.qr-code-modal__code {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: fit-content;
+  margin: 0 auto 25px;
+}
+
+/* QR Code Container */
+.qr-code-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* QR Code Placeholder */
+.qr-code-placeholder {
+  width: 256px;
+  height: 256px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f5f5;
+  border: 2px dashed #ccc;
+  color: #333;
+  text-align: center;
+  padding: 20px;
+}
+
+.qr-code-placeholder i {
+  font-size: 80px;
+  margin-bottom: 15px;
+  color: var(--techguru-base);
+}
+
+.qr-code-placeholder p {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.qr-code-placeholder small {
+  font-size: 12px;
+  color: #666;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Receipt Styling */
+.receipt-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.receipt-logo {
+  width: 60px;
+  height: 60px;
+  background-color: var(--techguru-base);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.receipt-logo i {
+  font-size: 30px;
+  color: white;
+}
+
+.receipt-info {
+  flex: 1;
+}
+
+.receipt-info h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: var(--techguru-white);
+}
+
+.receipt-info p {
+  font-size: 14px;
+  margin: 0 0 5px;
+  color: var(--techguru-gray);
+}
+
+.receipt-details {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.receipt-details h5 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--techguru-gray);
+}
+
+.receipt-total-amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--techguru-base);
+  margin-bottom: 10px;
+}
+
+.receipt-message {
+  font-size: 14px;
+  color: var(--techguru-gray);
+  font-style: italic;
+}
+
+.receipt-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn-print-receipt {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-print-receipt i {
+  margin-right: 8px;
+}
+
+.btn-print-receipt:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.qr-code-modal__note {
+  font-size: 14px;
+  color: var(--techguru-gray);
+  margin-bottom: 25px;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .cart-summary {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .cart-summary__total {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .cart-table th:nth-child(2),
+  .cart-table td:nth-child(2) {
+    display: none;
+  }
+
+  .cart-item__image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cart-item__title {
+    font-size: 14px;
+  }
+
+  .quantity-box {
+    max-width: 100px;
+  }
+
+  .quantity-box input {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cart-summary__actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 575px) {
+  .cart-table {
+    min-width: 500px;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  .qr-code-modal__content {
+    padding: 30px 20px;
+  }
+}

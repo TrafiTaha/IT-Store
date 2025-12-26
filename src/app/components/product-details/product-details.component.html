@@ -1,0 +1,140 @@
+<!-- Product Details Section -->
+<section class="product-details-page">
+  <div class="container">
+    <!-- Loading Spinner -->
+    <div class="loading-container" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading product details...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-container" *ngIf="error && !loading">
+      <div class="error-icon">
+        <i class="fas fa-exclamation-circle"></i>
+      </div>
+      <p>{{error}}</p>
+      <button type="button" class="retry-btn" (click)="loadProduct()">
+        <i class="fas fa-sync-alt"></i> Retry
+      </button>
+      <a routerLink="/services" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Products
+      </a>
+    </div>
+
+    <!-- Product Details -->
+    <div class="product-details" *ngIf="product && !loading">
+      <div class="product-details__breadcrumb">
+        <ul class="list-unstyled">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/services">Products</a></li>
+          <li><a routerLink="/services" [queryParams]="{category: product.category}">{{product.category}}</a></li>
+          <li>{{product.name}}</li>
+        </ul>
+      </div>
+
+      <div class="product-details__wrapper">
+        <!-- Product Image -->
+        <div class="product-details__image">
+          <div class="product-image-main">
+            <img [src]="product.image" [alt]="product.name" [title]="product.name">
+            <div class="product-badges">
+              <span class="badge-bestseller" *ngIf="product.bestseller">Bestseller</span>
+              <span class="badge-new" *ngIf="product.new">New</span>
+              <span class="badge-sale" *ngIf="product.discountPrice">Sale</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-details__content">
+          <h2 class="product-details__title">{{product.name}}</h2>
+
+          <div class="product-details__rating">
+            <span class="stars">
+              <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"
+                 [ngClass]="{'filled': star <= product.rating, 'half-filled': star - 0.5 <= product.rating && star > product.rating}"></i>
+            </span>
+            <span class="rating-value">{{product.rating}}</span>
+          </div>
+
+          <div class="product-details__price">
+            <span class="current-price" [ngClass]="{'discounted': product.discountPrice}">
+              ${{product.discountPrice ? product.discountPrice : product.price}}
+            </span>
+            <span class="original-price" *ngIf="product.discountPrice">${{product.price}}</span>
+            <span class="discount-percentage" *ngIf="product.discountPrice">
+              {{((product.price - product.discountPrice) / product.price * 100).toFixed(0)}}% OFF
+            </span>
+          </div>
+
+          <div class="product-details__stock" [ngClass]="{'in-stock': product.inStock, 'out-of-stock': !product.inStock}">
+            <i class="fas" [ngClass]="{'fa-check-circle': product.inStock, 'fa-times-circle': !product.inStock}"></i>
+            {{product.inStock ? 'In Stock' : 'Out of Stock'}}
+          </div>
+
+          <div class="product-details__description">
+            <p>{{product.description}}</p>
+          </div>
+
+          <div class="product-details__features">
+            <h4>Key Features:</h4>
+            <ul>
+              <li *ngFor="let feature of product.features">
+                <i class="fas fa-check"></i> {{feature}}
+              </li>
+            </ul>
+          </div>
+
+          <div class="product-details__actions" *ngIf="product.inStock">
+            <div class="quantity-box">
+              <button type="button" class="quantity-minus" (click)="decrementQuantity()" aria-label="Decrease quantity" title="Decrease quantity">
+                <i class="fas fa-minus"></i>
+              </button>
+              <input type="number" [value]="quantity" min="1" (change)="onQuantityChange($event)" aria-label="Quantity" title="Quantity" placeholder="Quantity">
+              <button type="button" class="quantity-plus" (click)="incrementQuantity()" aria-label="Increase quantity" title="Increase quantity">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+
+            <button type="button" class="add-to-cart-btn" (click)="addToCart()">
+              <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+          </div>
+
+          <div class="product-details__category">
+            <span>Category:</span> {{product.category}}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-products" *ngIf="relatedProducts.length > 0 && !loading">
+      <h3 class="related-products__title">Related <span>Products</span></h3>
+      <div class="related-products__grid">
+        <div class="product-card" *ngFor="let relatedProduct of relatedProducts">
+          <div class="product-card__image">
+            <img [src]="relatedProduct.image" [alt]="relatedProduct.name" [title]="relatedProduct.name">
+            <div class="product-card__badges">
+              <span class="badge-bestseller" *ngIf="relatedProduct.bestseller">Bestseller</span>
+              <span class="badge-new" *ngIf="relatedProduct.new">New</span>
+              <span class="badge-sale" *ngIf="relatedProduct.discountPrice">Sale</span>
+            </div>
+          </div>
+          <div class="product-card__content">
+            <h4 class="product-card__title">{{relatedProduct.name}}</h4>
+            <div class="product-card__price">
+              <span class="current-price" [ngClass]="{'discounted': relatedProduct.discountPrice}">
+                ${{relatedProduct.discountPrice ? relatedProduct.discountPrice : relatedProduct.price}}
+              </span>
+              <span class="original-price" *ngIf="relatedProduct.discountPrice">${{relatedProduct.price}}</span>
+            </div>
+            <button type="button" class="product-card__btn" (click)="navigateToProduct(relatedProduct._id || '')">
+              <i class="fas fa-eye"></i> View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

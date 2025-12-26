@@ -1,0 +1,108 @@
+.site-footer-main {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--techguru-black);
+  z-index: 1;
+}
+
+.site-footer-main:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(var(--techguru-white-rgb), .05);
+  z-index: -1;
+}
+
+.footer-loading,
+.footer-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  background-color: var(--techguru-black);
+  color: #fff;
+  padding: 30px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 73, 6, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--techguru-base, #ff4906);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.footer-error {
+  color: #ff4906;
+  font-size: 18px;
+  text-align: center;
+}
+
+.site-footer-two__about-text {
+  color: #9e9e9e;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.site-footer-two__newsletter p {
+  color: #9e9e9e;
+  margin-bottom: 20px;
+}
+
+.footer-widget-two__newsletter-form {
+  position: relative;
+}
+
+.footer-widget-two__newsletter-input-box {
+  position: relative;
+}
+
+.footer-widget-two__newsletter-input-box input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0 20px;
+  color: #fff;
+  border-radius: 5px;
+}
+
+.footer-widget-two__newsletter-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 50px;
+  width: 50px;
+  background-color: var(--techguru-base, #ff4906);
+  border: none;
+  color: #fff;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.footer-widget-two__newsletter-btn:hover {
+  background-color: #fff;
+  color: var(--techguru-base, #ff4906);
+}
+
+/* Copyright removed as requested */
+.site-footer-two__bottom-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+}

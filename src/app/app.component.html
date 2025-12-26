@@ -1,0 +1,7 @@
+
+<div class="page-wrapper">
+    <app-banner *ngIf="!isAdminRoute() && !isAuthRoute()"></app-banner>
+    <app-header *ngIf="!isAdminRoute() && !isAuthRoute()"></app-header>
+    <router-outlet></router-outlet>
+    <app-footer *ngIf="!isAdminRoute() && !isAuthRoute()"></app-footer>
+</div>

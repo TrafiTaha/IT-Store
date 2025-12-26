@@ -1,0 +1,28 @@
+/* Navbar style overrides to make it smaller and styled like techguru template */
+
+.main-menu__logo {
+  padding: 10px 0 !important; /* Reduced from 20px */
+}
+
+.main-menu__logo img {
+  max-height: 40px; /* Reduced from 60px */
+}
+
+.main-menu__right {
+  padding: 10px 0 !important; /* Reduced from 20px */
+}
+
+/* Override padding-top on menu list items to reduce navbar height */
+.main-menu__list > li {
+  padding-top: 15px !important; /* Reduced from 47px */
+}
+
+/* Reduce font size of menu links */
+.main-menu__list > li > a {
+  font-size: 14px !important; /* Reduced from 16px */
+}
+
+/* Adjust margin between menu items if needed */
+.main-menu__list > li + li {
+  margin-left: 25px !important; /* Reduced from 35px */
+}

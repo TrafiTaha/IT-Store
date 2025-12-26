@@ -1,0 +1,321 @@
+<!--Services Three Start -->
+<section class="services-three" id="services">
+    <div class="services-three__shape-1" style="background-color: #2563eb; width: 100px; height: 100px; border-radius: 50%;"></div>
+    <div class="services-three__shape-2" style="background-color: #2563eb; width: 100px; height: 100px; border-radius: 50%;"></div>
+    <div class="container">
+        <div class="section-title text-center sec-title-animation animation-style1">
+            <div class="section-title__tagline-box">
+                <div class="section-title__tagline-shape-1"></div>
+                <span class="section-title__tagline">Our Services & Products</span>
+                <div class="section-title__tagline-shape-2"></div>
+            </div>
+            <h2 class="section-title__title title-animation">Premium IT Products
+                <span>Designed</span> <br> <span>to Empower</span> Your Business</h2>
+        </div>
+
+        <!-- Loading and Error States -->
+        <div class="loading-container" *ngIf="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading products...</p>
+        </div>
+
+        <!-- Error message is hidden since we're using fallback data -->
+        <div class="error-container" *ngIf="error && false">
+            <div class="error-icon">
+                <i class="fas fa-exclamation-circle"></i>
+            </div>
+            <p>{{error}}</p>
+            <button type="button" class="retry-btn" (click)="loadProducts()">
+                <i class="fas fa-sync-alt"></i> Retry
+            </button>
+        </div>
+
+        <!-- Featured Products Section -->
+        <div class="featured-products" *ngIf="!loading && featuredProducts.length > 0">
+            <h3 class="featured-products__title">Featured <span>Products</span></h3>
+            <div class="featured-products__slider">
+                <div class="slider-controls">
+                    <button class="slider-control prev" (click)="slidePrev()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="slider-control next" (click)="slideNext()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="featured-products__track" #productTrack [style.transform]="'translateX(' + (-currentSlide * 100) + '%)'">
+                    <div class="featured-products__slide" *ngFor="let product of featuredProducts">
+                        <div class="product-card">
+                            <div class="product-card__image">
+                                <img [src]="product.image" [alt]="product.name" title="{{product.name}}">
+                                <div class="product-card__badges">
+                                    <span class="badge-bestseller" *ngIf="product.bestseller">Bestseller</span>
+                                    <span class="badge-new" *ngIf="product.new">New</span>
+                                    <span class="badge-sale" *ngIf="product.discountPrice">Sale</span>
+                                </div>
+                            </div>
+                            <div class="product-card__content">
+                                <h4 class="product-card__title">{{product.name}}</h4>
+                                <p class="product-card__description">{{product.description}}</p>
+                                <div class="product-card__rating">
+                                    <span class="stars">
+                                        <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"
+                                           [ngClass]="{'filled': star <= product.rating, 'half-filled': star - 0.5 <= product.rating && star > product.rating}"></i>
+                                    </span>
+                                    <span class="rating-value">{{product.rating}}</span>
+                                </div>
+                                <div class="product-card__price">
+                                    <span class="current-price" [ngClass]="{'discounted': product.discountPrice}">
+                                        ${{product.discountPrice ? product.discountPrice : product.price}}
+                                    </span>
+                                    <span class="original-price" *ngIf="product.discountPrice">${{product.price}}</span>
+                                </div>
+                                <div class="product-card__stock" [ngClass]="{'in-stock': product.inStock, 'out-of-stock': !product.inStock}">
+                                    {{product.inStock ? 'In Stock' : 'Out of Stock'}}
+                                </div>
+                                <div class="product-card__buttons">
+                                    <button type="button" class="product-card__btn product-card__btn--cart" [disabled]="!product.inStock" (click)="addToCart(product)">
+                                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                                    </button>
+                                    <button type="button" class="product-card__btn product-card__btn--details" (click)="viewProductDetails(product)">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-indicators">
+                    <span *ngFor="let _ of getSlideIndicators(featuredProducts.length); let i = index"
+                          class="indicator"
+                          [class.active]="i === currentSlide"
+                          (click)="goToSlide(i)"></span>
+                </div>
+            </div>
+        </div>
+        <!-- Product Categories Section -->
+        <div class="product-categories" *ngIf="!loading && categories.length > 0">
+            <h3 class="product-categories__title">Browse by <span>Category</span></h3>
+            <div class="product-categories__tabs">
+                <div class="category-tabs">
+                    <button type="button"
+                            *ngFor="let category of categories"
+                            class="category-tab"
+                            [ngClass]="{'active': category === selectedCategory}"
+                            (click)="selectCategory(category)">
+                        {{category}}
+                    </button>
+                </div>
+
+                <div class="category-content">
+                    <div class="category-products__slider" *ngIf="getProductsByCategory(selectedCategory).length > 0">
+                        <div class="slider-controls">
+                            <button class="slider-control prev" (click)="slidePrevCategory()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="slider-control next" (click)="slideNextCategory()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="category-products__track" #categoryTrack [style.transform]="'translateX(' + (-currentCategorySlide * 100) + '%)'">
+                            <div class="category-products__slide" *ngFor="let product of getProductsByCategory(selectedCategory)">
+                                <div class="product-card">
+                                    <div class="product-card__image">
+                                        <img [src]="product.image" [alt]="product.name" title="{{product.name}}">
+                                        <div class="product-card__badges">
+                                            <span class="badge-bestseller" *ngIf="product.bestseller">Bestseller</span>
+                                            <span class="badge-new" *ngIf="product.new">New</span>
+                                            <span class="badge-sale" *ngIf="product.discountPrice">Sale</span>
+                                        </div>
+                                    </div>
+                                    <div class="product-card__content">
+                                        <h4 class="product-card__title">{{product.name}}</h4>
+                                        <p class="product-card__description">{{product.description}}</p>
+                                        <div class="product-card__features">
+                                            <h5>Key Features:</h5>
+                                            <ul>
+                                                <li *ngFor="let feature of product.features">{{feature}}</li>
+                                            </ul>
+                                        </div>
+                                        <div class="product-card__rating">
+                                            <span class="stars">
+                                                <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"
+                                                   [ngClass]="{'filled': star <= product.rating, 'half-filled': star - 0.5 <= product.rating && star > product.rating}"></i>
+                                            </span>
+                                            <span class="rating-value">{{product.rating}}</span>
+                                        </div>
+                                        <div class="product-card__price">
+                                            <span class="current-price" [ngClass]="{'discounted': product.discountPrice}">
+                                                ${{product.discountPrice ? product.discountPrice : product.price}}
+                                            </span>
+                                            <span class="original-price" *ngIf="product.discountPrice">${{product.price}}</span>
+                                        </div>
+                                        <div class="product-card__stock" [ngClass]="{'in-stock': product.inStock, 'out-of-stock': !product.inStock}">
+                                            {{product.inStock ? 'In Stock' : 'Out of Stock'}}
+                                        </div>
+                                        <div class="product-card__buttons">
+                                            <button type="button" class="product-card__btn product-card__btn--cart" [disabled]="!product.inStock" (click)="addToCart(product)">
+                                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                                            </button>
+                                            <button type="button" class="product-card__btn product-card__btn--details" (click)="viewProductDetails(product)">
+                                                <i class="fas fa-eye"></i> View Details
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-indicators">
+                            <span *ngFor="let _ of getSlideIndicators(getProductsByCategory(selectedCategory).length); let i = index"
+                                  class="indicator"
+                                  [class.active]="i === currentCategorySlide"
+                                  (click)="goToCategorySlide(i)"></span>
+                        </div>
+                    </div>
+
+                    <!-- No products in category message -->
+                    <div class="no-products-message" *ngIf="getProductsByCategory(selectedCategory).length === 0">
+                        <i class="fas fa-box-open"></i>
+                        <p>No products found in this category.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="services-section">
+            <h3 class="services-section__title">Our IT <span>Services</span></h3>
+            <div class="services-three__carousel owl-theme owl-carousel">
+                <!--Services Three Single Start -->
+                <div class="item">
+                    <div class="services-three__single">
+                        <div class="services-three__icon-and-title">
+                            <div class="services-three__icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <h3 class="services-three__title"><a routerLink="/services">IT Support & <br> Managed Services</a></h3>
+                        </div>
+                        <p class="services-three__text">24/7 technical support, proactive monitoring, and comprehensive IT management</p>
+                        <ul class="list-unstyled services-three__list">
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Remote Support</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Network Monitoring</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Preventive Maintenance</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a routerLink="/services" class="services-three__btn">Read More <span
+                                class="icon-right-arrow-1"></span>
+                        </a>
+                    </div>
+                </div>
+                <!--Services Three Single End -->
+                <!--Services Three Single Start -->
+                <div class="item">
+                    <div class="services-three__single">
+                        <div class="services-three__icon-and-title">
+                            <div class="services-three__icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 class="services-three__title"><a routerLink="/services">Cybersecurity
+                                    <br> Solutions</a></h3>
+                        </div>
+                        <p class="services-three__text">Comprehensive security solutions to protect your business from evolving threats</p>
+                        <ul class="list-unstyled services-three__list">
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Threat Detection</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Security Audits</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Employee Training</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a routerLink="/services" class="services-three__btn">Read More <span
+                                class="icon-right-arrow-1"></span>
+                        </a>
+                    </div>
+                </div>
+                <!--Services Three Single End -->
+                <!--Services Three Single Start -->
+                <div class="item">
+                    <div class="services-three__single">
+                        <div class="services-three__icon-and-title">
+                            <div class="services-three__icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3 class="services-three__title"><a routerLink="/services">Software
+                                    Development <br> &
+                                    Integration</a></h3>
+                        </div>
+                        <p class="services-three__text">Custom software solutions tailored to your business needs and seamless integration</p>
+                        <ul class="list-unstyled services-three__list">
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>Custom Development</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="text">
+                                    <p>API Integration</p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <span class="icon-tick-inside-circle"></span>
+                                </div>
+                                <div class="text">
+                                    <p>Legacy Modernization</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a routerLink="/services" class="services-three__btn">Read More <span
+                                class="icon-right-arrow-1"></span>
+                        </a>
+                    </div>
+                </div>
+                <!--Services Three Single End -->
+            </div>
+        </div>
+    </div>
+</section>
+<!--Services Three End -->

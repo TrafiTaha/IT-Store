@@ -1,0 +1,224 @@
+/* Enhanced Header Styling for TechGuru Template */
+
+/* Define custom properties for consistent styling */
+:root {
+  --header-height: 80px;
+  --header-height-sticky: 70px;
+  --header-height-mobile: 60px;
+  --header-padding: 0 20px;
+  --logo-height: 45px;
+  --logo-height-sticky: 40px;
+  --nav-item-spacing: 25px;
+  --nav-font-size: 15px;
+  --nav-font-weight: 500;
+  --nav-hover-transition: 0.3s ease;
+  --search-button-size: 40px;
+  --search-button-size-mobile: 36px;
+  --header-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  --header-transition: all 0.3s ease;
+  --menu-item-active-indicator-height: 3px;
+  --menu-item-active-indicator-width: 20px;
+}
+
+/* Main Header Styles */
+.main-header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  transition: var(--header-transition);
+}
+
+/* Main Menu Container */
+.main-menu {
+  background-color: var(--techguru-black);
+  box-shadow: var(--header-shadow);
+  transition: var(--header-transition);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Inner Wrapper Styling */
+.main-menu__wrapper-inner {
+  height: var(--header-height);
+  padding: var(--header-padding);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--header-transition);
+}
+
+/* Logo Styling */
+.main-menu__logo {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  height: 100%;
+  transition: var(--header-transition);
+}
+
+.main-menu__logo img {
+  max-height: var(--logo-height);
+  transition: var(--header-transition);
+}
+
+/* Navigation Menu Styling */
+.main-menu__main-menu-box {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+  margin: 0 20px;
+}
+
+.main-menu__list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.main-menu__list > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--nav-item-spacing) / 2);
+}
+
+.main-menu__list > li > a {
+  position: relative;
+  color: var(--techguru-white);
+  font-size: var(--nav-font-size);
+  font-weight: var(--nav-font-weight);
+  padding: 10px 0;
+  transition: var(--nav-hover-transition);
+  text-decoration: none;
+}
+
+/* Active/Hover Menu Item Indicator */
+.main-menu__list > li > a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: var(--menu-item-active-indicator-height);
+  background-color: var(--techguru-base);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+  opacity: 0;
+  border-radius: 2px;
+}
+
+.main-menu__list > li:hover > a::after,
+.main-menu__list > li.current > a::after {
+  width: var(--menu-item-active-indicator-width);
+  opacity: 1;
+}
+
+.main-menu__list > li:hover > a,
+.main-menu__list > li.current > a {
+  color: var(--techguru-base);
+}
+
+/* Right Side Elements (Search, Cart) */
+.main-menu__right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Search Button Styling */
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--search-button-size);
+  height: var(--search-button-size);
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  font-size: 16px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(255, 73, 6, 0.3);
+}
+
+.search-toggle:hover {
+  background-color: var(--techguru-white);
+  color: var(--techguru-base);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 73, 6, 0.4);
+}
+
+/* Sticky Header Styles */
+.main-header.sticky-header {
+  background-color: var(--techguru-black);
+  box-shadow: var(--header-shadow);
+}
+
+.main-header.sticky-header .main-menu__wrapper-inner {
+  height: var(--header-height-sticky);
+}
+
+.main-header.sticky-header .main-menu__logo img {
+  max-height: var(--logo-height-sticky);
+}
+
+/* Mobile Menu Toggle Button */
+.mobile-nav__toggler {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--techguru-white);
+  font-size: 22px;
+  cursor: pointer;
+  padding: 5px;
+  transition: var(--nav-hover-transition);
+}
+
+.mobile-nav__toggler:hover {
+  color: var(--techguru-base);
+}
+
+/* Responsive Styles */
+@media (max-width: 1199px) {
+  :root {
+    --nav-item-spacing: 20px;
+  }
+}
+
+@media (max-width: 991px) {
+  :root {
+    --header-height: 70px;
+    --header-height-sticky: 60px;
+  }
+  
+  .main-menu__main-menu-box {
+    justify-content: flex-end;
+    margin: 0;
+  }
+  
+  .mobile-nav__toggler {
+    display: block;
+  }
+  
+  .main-menu__list {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 60px;
+    --header-height-sticky: 55px;
+    --header-padding: 0 15px;
+    --search-button-size: var(--search-button-size-mobile);
+  }
+  
+  .main-menu__logo img {
+    max-height: 35px;
+  }
+}

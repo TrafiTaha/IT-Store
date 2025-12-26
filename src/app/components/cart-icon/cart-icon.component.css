@@ -1,0 +1,53 @@
+.cart-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--techguru-white);
+  font-size: 16px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cart-icon:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--techguru-white);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, var(--techguru-base) 0%, #ff7e45 100%);
+  color: var(--techguru-white);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(15, 13, 29, 0.95);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 73, 6, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 73, 6, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 73, 6, 0);
+  }
+}

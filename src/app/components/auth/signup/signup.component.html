@@ -1,0 +1,117 @@
+<div class="signup-page">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+  <div class="shape shape-4"></div>
+  <div class="signup-container">
+    <div class="signup-card">
+      <div class="signup-header">
+        <h2 class="signup-title">Create Account</h2>
+        <p class="signup-subtitle">Join us and start your journey</p>
+      </div>
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <div class="input-with-icon">
+            <i class="fas fa-user"></i>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              placeholder="Enter your full name"
+              [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
+            >
+          </div>
+          <div *ngIf="submitted && f['name'].errors" class="error-message">
+            <div *ngIf="f['name'].errors?.['required']">Name is required</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-with-icon">
+            <i class="fas fa-envelope"></i>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
+            >
+          </div>
+          <div *ngIf="submitted && f['email'].errors" class="error-message">
+            <div *ngIf="f['email'].errors?.['required']">Email is required</div>
+            <div *ngIf="f['email'].errors?.['email']">Please enter a valid email address</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <div class="input-with-icon">
+            <i class="fas fa-phone"></i>
+            <input
+              type="text"
+              id="phone"
+              formControlName="phone"
+              placeholder="Enter your phone number"
+              [ngClass]="{ 'is-invalid': submitted && f['phone'].errors }"
+            >
+          </div>
+          <div *ngIf="submitted && f['phone'].errors" class="error-message">
+            <div *ngIf="f['phone'].errors?.['pattern']">Please enter a valid phone number</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-with-icon">
+            <i class="fas fa-lock"></i>
+            <input
+              type="password"
+              id="password"
+              formControlName="password"
+              placeholder="Create a password"
+              [ngClass]="{ 'is-invalid': submitted && f['password'].errors }"
+            >
+          </div>
+          <div *ngIf="submitted && f['password'].errors" class="error-message">
+            <div *ngIf="f['password'].errors?.['required']">Password is required</div>
+            <div *ngIf="f['password'].errors?.['minlength']">Password must be at least 6 characters</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-signup" [disabled]="loading">
+            <span *ngIf="loading" class="spinner"></span>
+            <span *ngIf="!loading">Create Account</span>
+          </button>
+        </div>
+
+        <div *ngIf="error" class="alert-error">
+          <i class="fas fa-exclamation-circle"></i>
+          <span>{{error}}</span>
+        </div>
+      </form>
+
+      <div class="signup-divider">
+        <span>or sign up with</span>
+      </div>
+
+      <div class="social-signup">
+        <button type="button" class="btn-social google">
+          <i class="fab fa-google"></i>
+          <span>Google</span>
+        </button>
+        <button type="button" class="btn-social facebook">
+          <i class="fab fa-facebook-f"></i>
+          <span>Facebook</span>
+        </button>
+      </div>
+
+      <div class="signup-footer">
+        <p>Already have an account? <a routerLink="/login" class="login-link">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>

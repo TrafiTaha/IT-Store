@@ -1,0 +1,555 @@
+/* Product Details Page Styles */
+.product-details-page {
+  position: relative;
+  display: block;
+  padding: 120px 0;
+  background-color: var(--techguru-black);
+  color: var(--techguru-white);
+}
+
+/* Loading and Error Styles */
+.loading-container,
+.error-container {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--techguru-base);
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-icon {
+  font-size: 50px;
+  color: #ff4d4d;
+  margin-bottom: 20px;
+}
+
+.retry-btn,
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  margin: 10px;
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.retry-btn:hover,
+.back-btn:hover {
+  background-color: var(--techguru-white);
+  color: var(--techguru-black);
+}
+
+.retry-btn i,
+.back-btn i {
+  margin-right: 8px;
+}
+
+/* Product Details Styles */
+.product-details {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+.product-details__breadcrumb {
+  margin-bottom: 30px;
+}
+
+.product-details__breadcrumb ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.product-details__breadcrumb li {
+  position: relative;
+  margin-right: 20px;
+  padding-right: 20px;
+  font-size: 14px;
+  color: var(--techguru-gray);
+}
+
+.product-details__breadcrumb li:after {
+  content: '/';
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.product-details__breadcrumb li:last-child {
+  margin-right: 0;
+  padding-right: 0;
+  color: var(--techguru-base);
+}
+
+.product-details__breadcrumb li:last-child:after {
+  display: none;
+}
+
+.product-details__breadcrumb a {
+  color: var(--techguru-gray);
+  transition: all 0.3s ease;
+}
+
+.product-details__breadcrumb a:hover {
+  color: var(--techguru-base);
+}
+
+.product-details__wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.product-details__image {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+.product-image-main {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.product-image-main img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.product-image-main:hover img {
+  transform: scale(1.05);
+}
+
+.product-badges {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.badge-bestseller,
+.badge-new,
+.badge-sale {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.badge-bestseller {
+  background-color: #ffc107;
+  color: #000;
+}
+
+.badge-new {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.badge-sale {
+  background-color: #f44336;
+  color: #fff;
+}
+
+.product-details__content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.product-details__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: var(--techguru-white);
+}
+
+.product-details__rating {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.stars {
+  display: flex;
+  margin-right: 10px;
+}
+
+.stars i {
+  color: #aaa;
+  margin-right: 2px;
+}
+
+.stars i.filled {
+  color: #ffc107;
+}
+
+.stars i.half-filled {
+  position: relative;
+}
+
+.stars i.half-filled:before {
+  content: '\f005';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  color: #ffc107;
+}
+
+.rating-value {
+  font-weight: 600;
+  color: var(--techguru-gray);
+}
+
+.product-details__price {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.current-price {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--techguru-white);
+  margin-right: 10px;
+}
+
+.current-price.discounted {
+  color: var(--techguru-base);
+}
+
+.original-price {
+  font-size: 18px;
+  color: var(--techguru-gray);
+  text-decoration: line-through;
+  margin-right: 10px;
+}
+
+.discount-percentage {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--techguru-base);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.product-details__stock {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.product-details__stock.in-stock {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.product-details__stock.out-of-stock {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+}
+
+.product-details__stock i {
+  margin-right: 5px;
+}
+
+.product-details__description {
+  margin-bottom: 20px;
+  line-height: 1.6;
+  color: var(--techguru-gray);
+}
+
+.product-details__features {
+  margin-bottom: 30px;
+}
+
+.product-details__features h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--techguru-white);
+}
+
+.product-details__features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-details__features li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  color: var(--techguru-gray);
+}
+
+.product-details__features li i {
+  color: var(--techguru-base);
+  margin-right: 10px;
+  margin-top: 5px;
+}
+
+.product-details__actions {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.quantity-box input {
+  width: 60px;
+  height: 45px;
+  text-align: center;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--techguru-white);
+  font-size: 16px;
+  margin: 0 5px;
+}
+
+.quantity-minus,
+.quantity-plus {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quantity-minus:hover,
+.quantity-plus:hover {
+  background-color: var(--techguru-white);
+  color: var(--techguru-black);
+}
+
+.add-to-cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 25px;
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: var(--techguru-white);
+  color: var(--techguru-black);
+}
+
+.add-to-cart-btn i {
+  margin-right: 8px;
+}
+
+.product-details__category {
+  font-size: 14px;
+  color: var(--techguru-gray);
+}
+
+.product-details__category span {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+/* Related Products Styles */
+.related-products {
+  margin-top: 60px;
+}
+
+.related-products__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: var(--techguru-white);
+  text-align: center;
+}
+
+.related-products__title span {
+  color: var(--techguru-base);
+}
+
+.related-products__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.product-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.product-card__image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.product-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-card__image img {
+  transform: scale(1.1);
+}
+
+.product-card__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.product-card__content {
+  padding: 20px;
+}
+
+.product-card__title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--techguru-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-card__price {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.product-card__btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: var(--techguru-base);
+  color: var(--techguru-white);
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.product-card__btn:hover {
+  background-color: var(--techguru-white);
+  color: var(--techguru-black);
+}
+
+.product-card__btn i {
+  margin-right: 5px;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+  .product-details__wrapper {
+    flex-direction: column;
+  }
+
+  .product-details__image {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .product-details-page {
+    padding: 80px 0;
+  }
+
+  .product-details__title {
+    font-size: 24px;
+  }
+
+  .current-price {
+    font-size: 22px;
+  }
+
+  .related-products__grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .product-details__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quantity-box {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+
+  .add-to-cart-btn {
+    width: 100%;
+  }
+
+  .related-products__grid {
+    grid-template-columns: 1fr;
+  }
+}

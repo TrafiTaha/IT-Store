@@ -1,0 +1,111 @@
+<!--Site Footer Start-->
+<footer class="site-footer-main">
+    <div *ngIf="loading" class="footer-loading">
+        <div class="spinner"></div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+        <div class="site-footer-two__shape-1"></div>
+        <div class="site-footer-two__shape-2"></div>
+        <div class="site-footer-two__shape-3"></div>
+        <div class="site-footer-two__top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+                        <div class="site-footer-two__about">
+                            <div class="site-footer-two__logo">
+                                <a routerLink="/home"><img [src]="footer.logo" alt="Footer Logo"></a>
+                            </div>
+                            <p class="site-footer-two__about-text" *ngIf="footer.description">{{ footer.description }}</p>
+                            <ul class="list-unstyled site-footer-two__contact-list">
+                                <li *ngIf="footer.email || footer.phone">
+                                    <div class="site-footer-two__contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="site-footer-two__contact-content">
+                                        <h5 class="site-footer-two__contact-title">Contact Info</h5>
+                                        <p class="site-footer-two__contact-info">
+                                            <a *ngIf="footer.email" [href]="'mailto:' + footer.email"
+                                                class="site-footer-two__contact-mail">{{ footer.email }}</a>
+                                            <a *ngIf="footer.phone" [href]="'tel:' + footer.phone" class="site-footer-two__contact-phone">{{ footer.phone }}</a>
+                                        </p>
+                                    </div>
+                                </li>
+                                <li *ngIf="footer.address">
+                                    <div class="site-footer-two__contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="site-footer-two__contact-content">
+                                        <h5 class="site-footer-two__contact-title">Location</h5>
+                                        <p class="site-footer-two__contact-info">
+                                            {{ footer.address }}
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-2 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="200ms">
+                        <div class="footer-widget-two__quick-links">
+                            <h4 class="footer-widget-two__title">Quick Links</h4>
+                            <ul class="footer-widget-two__quick-links-list list-unstyled">
+                                <li *ngFor="let link of footer.quickLinks">
+                                    <a [routerLink]="link.url">
+                                        <i class="fas fa-chevron-right"></i>{{ link.text }}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="300ms">
+                        <div class="footer-widget-two__services">
+                            <h4 class="footer-widget-two__title">Our Services</h4>
+                            <ul class="footer-widget-two__quick-links-list list-unstyled">
+                                <li *ngFor="let service of footer.services">
+                                    <a [routerLink]="service.url">
+                                        <i class="fas fa-chevron-right"></i>{{ service.text }}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="400ms">
+                        <div class="footer-widget-two__newsletter">
+                            <h4 class="footer-widget-two__title">Newsletter</h4>
+                            <p>Subscribe to our newsletter to receive updates on our latest services and offers.</p>
+                            <form class="footer-widget-two__newsletter-form">
+                                <div class="footer-widget-two__newsletter-input-box">
+                                    <input type="email" placeholder="Email address" name="email">
+                                    <button type="submit" class="footer-widget-two__newsletter-btn" aria-label="Subscribe to newsletter">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer-two__bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-12">
+                        <div class="site-footer-two__bottom-inner">
+                            <div class="site-footer-two__social-box">
+                                <h4 class="site-footer-two__social-title">Follow Us:</h4>
+                                <div class="site-footer-two__social-box-inner">
+                                    <a *ngFor="let social of footer.socialLinks" [href]="social.url" target="_blank" rel="noopener noreferrer">
+                                        <i class="fab fa-{{ social.platform }}"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Error state is now handled silently by showing the default content -->
+</footer>
+<!--Site Footer End-->

@@ -1,0 +1,149 @@
+<section class="cart-page">
+  <div class="container">
+    <div class="section-title text-center">
+      <span class="section-title__tagline">Your Shopping Cart</span>
+      <h2 class="section-title__title">Review Your <span>Items</span></h2>
+    </div>
+
+    <ng-container *ngIf="cartItems$ | async as cartItems">
+      <!-- Empty Cart Message -->
+      <div class="empty-cart" *ngIf="cartItems.length === 0">
+        <div class="empty-cart__icon">
+          <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3 class="empty-cart__title">Your cart is empty</h3>
+        <p class="empty-cart__text">Add products or services to your cart to see them here.</p>
+        <a routerLink="/services" class="thm-btn">
+          <span>Continue Shopping</span>
+          <i class="icon-right-arrow"></i>
+        </a>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-items" *ngIf="cartItems.length > 0">
+        <div class="table-responsive">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of cartItems">
+                <td class="cart-item">
+                  <div class="cart-item__image" *ngIf="item.image">
+                    <img [src]="item.image" [alt]="item.name">
+                  </div>
+                  <div class="cart-item__details">
+                    <h4 class="cart-item__title">{{ item.name }}</h4>
+                    <span class="cart-item__type">{{ item.type === 'product' ? 'Product' : 'Service' }}</span>
+                  </div>
+                </td>
+                <td class="cart-price">${{ item.price.toFixed(2) }}</td>
+                <td class="cart-quantity">
+                  <div class="quantity-box">
+                    <button type="button" class="quantity-minus" (click)="updateQuantity(item, item.quantity - 1)">
+                      <i class="fas fa-minus"></i>
+                    </button>
+                    <input type="number" [value]="item.quantity" min="1" (change)="onQuantityChange($event, item)">
+                    <button type="button" class="quantity-plus" (click)="updateQuantity(item, item.quantity + 1)">
+                      <i class="fas fa-plus"></i>
+                    </button>
+                  </div>
+                </td>
+                <td class="cart-total">${{ (item.price * item.quantity).toFixed(2) }}</td>
+                <td class="cart-remove">
+                  <button type="button" class="remove-btn" (click)="removeItem(item)">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <div class="cart-summary__actions">
+          <button type="button" class="btn-clear-cart" (click)="clearCart()">
+            <i class="fas fa-trash"></i> Clear Cart
+          </button>
+          <a routerLink="/services" class="btn-continue-shopping">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+          </a>
+        </div>
+        <div class="cart-summary__total">
+          <h3 class="cart-summary__title">Cart Total</h3>
+          <ng-container *ngIf="cartTotal$ | async as total">
+            <div class="cart-summary__row">
+              <span class="cart-summary__label">Subtotal:</span>
+              <span class="cart-summary__value">${{ total.toFixed(2) }}</span>
+            </div>
+            <div class="cart-summary__row">
+              <span class="cart-summary__label">Tax:</span>
+              <span class="cart-summary__value">${{ (total * 0.1).toFixed(2) }}</span>
+            </div>
+            <div class="cart-summary__row cart-summary__row--total">
+              <span class="cart-summary__label">Total:</span>
+              <span class="cart-summary__value">${{ (total * 1.1).toFixed(2) }}</span>
+            </div>
+          </ng-container>
+          <button type="button" class="thm-btn checkout-btn" (click)="generateQRCode()">
+            <span>Checkout</span>
+            <i class="icon-right-arrow"></i>
+          </button>
+        </div>
+      </div>
+  </div>
+
+
+<!-- QR Code Modal with Receipt -->
+<div class="qr-code-modal" *ngIf="showQRCode">
+  <div class="qr-code-modal__content">
+    <button type="button" class="qr-code-modal__close" (click)="closeQRCode()">
+      <i class="fas fa-times"></i>
+    </button>
+    <h3 class="qr-code-modal__title">Your Digital Receipt</h3>
+    <ng-container *ngIf="cartTotal$ | async as total">
+      <div class="receipt-header">
+        <div class="receipt-logo">
+          <i class="fas fa-receipt"></i>
+        </div>
+        <div class="receipt-info">
+          <h4>TechGuru IT Services</h4>
+          <p>Receipt #: {{ generateReceiptId() }}</p>
+          <p>Date: {{ today.toLocaleString() }}</p>
+        </div>
+      </div>
+
+      <div class="receipt-details">
+        <h5>Purchase Summary</h5>
+        <div class="receipt-total-amount">${{ (total * 1.1).toFixed(2) }}</div>
+        <p class="receipt-message">Thank you for your purchase!</p>
+      </div>
+    </ng-container>
+
+    <div class="qr-code-modal__code">
+      <!-- QR Code for receipt -->
+      <div class="qr-code-container">
+        <qrcode [qrdata]="qrCodeData" [width]="200" [errorCorrectionLevel]="'M'"></qrcode>
+      </div>
+    </div>
+
+    <p class="qr-code-modal__note">This QR code contains your receipt details. You can scan it to view your purchase information at any time.</p>
+
+    <div class="receipt-actions">
+      <button type="button" class="btn-print-receipt" (click)="printReceipt()">
+        <i class="fas fa-print"></i> Print Receipt
+      </button>
+      <button type="button" class="thm-btn" (click)="closeQRCode()">
+        <span>Close</span>
+        <i class="icon-right-arrow"></i>
+      </button>
+    </div>
+  </div>
+</div>

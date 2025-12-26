@@ -1,0 +1,30 @@
+<!--Banner One Start -->
+<section class="banner-one" id="home">
+    <div *ngIf="loading" class="banner-loading">
+        <div class="spinner"></div>
+    </div>
+
+    <ng-container *ngIf="!loading">
+        <div class="banner-one__bg" [style.background-image]="'url(' + banner.backgroundImage + ')'"></div>
+        <div class="banner-one__shape-bg"></div>
+        <div class="container">
+            <div class="banner-one__inner">
+                <div class="banner-content">
+                    <h2 class="banner-one__title" *ngIf="banner.title">
+                        {{ banner.title }}
+                    </h2>
+                    <h3 class="banner-one__subtitle" *ngIf="banner.subtitle">
+                        {{ banner.subtitle }}
+                    </h3>
+                    <p class="banner-one__text" *ngIf="banner.description">{{ banner.description }}</p>
+                    <div class="banner-one__btn-box">
+                        <a [routerLink]="banner.buttonLink" class="thm-btn">{{ banner.buttonText }}<span class="icon-right-arrow"></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+
+    <!-- Error state is now handled silently by showing the default content -->
+</section>
+<!--Banner One End -->

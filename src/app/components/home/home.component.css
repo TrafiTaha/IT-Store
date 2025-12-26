@@ -1,0 +1,8 @@
+.page-wrapper {
+  padding-top: 0 !important;
+}
+
+app-banner {
+  display: block;
+  margin-top: 120px; /* Match the header height */
+}

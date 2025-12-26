@@ -1,0 +1,460 @@
+<div class="custom-cursor">
+
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
+
+
+
+
+
+
+
+
+    <div class="page-wrapper">
+
+
+
+        <!--Page Header Start-->
+        <section class="page-header">
+            <div class="page-header__bg" style="background-image: url(./assets/images/backgrounds/page-header-bg.jpg);">
+            </div>
+            <div class="container">
+                <div class="page-header__inner">
+                    <h2>Contact Us</h2>
+                    <div class="thm-breadcrumb__box">
+                        <ul class="thm-breadcrumb list-unstyled">
+                            <li><a href="index.html"><i class="fas fa-home"></i>Home</a></li>
+                            <li><span class="icon-right-arrow-1"></span></li>
+                            <li>Contact Us</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Page Header End-->
+
+        <!-- Contact One Start -->
+        <section class="contact-one">
+            <div class="contact-one__bg-shape"
+                style="background-image: url(assets/images/shapes/contact-one-bg-shape.png);"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="contact-one__left wow slideInLeft" data-wow-delay="100ms"
+                            data-wow-duration="2500ms">
+                            <div class="contact-one__left-shape-1"></div>
+                            <div class="contact-one__left-shape-2"></div>
+                            <h3 class="contact-one__from-title">How Can We Help You?</h3>
+                            <form class="contact-form-validated contact-one__form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+                                <div class="row">
+                                    <div class="col-xl-6 col-lg-6">
+                                        <h4 class="contact-one__input-title">Full Name</h4>
+                                        <div class="contact-one__input-box">
+                                            <div class="contact-one__input-icon">
+                                                <span class="icon-user-1"></span>
+                                            </div>
+                                            <input type="text" formControlName="name" placeholder="Your Name"
+                                                [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
+                                            <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['name'].errors['required']">Name is required</div>
+                                                <div *ngIf="f['name'].errors['maxlength']">Name cannot be more than 100 characters</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6">
+                                        <h4 class="contact-one__input-title">Email Address</h4>
+                                        <div class="contact-one__input-box">
+                                            <div class="contact-one__input-icon">
+                                                <span class="icon-email"></span>
+                                            </div>
+                                            <input type="email" formControlName="email" placeholder="your.email@example.com"
+                                                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
+                                            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['email'].errors['required']">Email is required</div>
+                                                <div *ngIf="f['email'].errors['email']">Please enter a valid email address</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6">
+                                        <h4 class="contact-one__input-title">Phone Number</h4>
+                                        <div class="contact-one__input-box">
+                                            <div class="contact-one__input-icon">
+                                                <span class="icon-phone-call"></span>
+                                            </div>
+                                            <input type="text" formControlName="phone" placeholder="+12 (00) 123 4567 890">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6">
+                                        <h4 class="contact-one__input-title">Subject</h4>
+                                        <div class="contact-one__input-box">
+                                            <div class="contact-one__input-icon">
+                                                <span class="icon-edit"></span>
+                                            </div>
+                                            <input type="text" formControlName="subject" placeholder="Message Subject"
+                                                [ngClass]="{ 'is-invalid': submitted && f['subject'].errors }">
+                                            <div *ngIf="submitted && f['subject'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['subject'].errors['required']">Subject is required</div>
+                                                <div *ngIf="f['subject'].errors['maxlength']">Subject cannot be more than 200 characters</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-xl-12">
+                                    <h4 class="contact-one__input-title">Your Message</h4>
+                                    <div class="contact-one__input-box text-message-box">
+                                        <div class="contact-one__input-icon">
+                                            <span class="icon-edit"></span>
+                                        </div>
+                                        <textarea formControlName="message" placeholder="Write your message"
+                                            [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"></textarea>
+                                        <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+                                            <div *ngIf="f['message'].errors['required']">Message is required</div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Success and Error messages -->
+                                    <div *ngIf="success" class="alert alert-success mt-3">
+                                        Your message has been sent successfully! We will get back to you soon.
+                                    </div>
+                                    <div *ngIf="error" class="alert alert-danger mt-3">
+                                        {{ error }}
+                                    </div>
+
+                                    <div class="contact-one__btn-box">
+                                        <button type="submit" class="thm-btn" [disabled]="loading">
+                                            <span *ngIf="!loading">Submit Now</span>
+                                            <span *ngIf="loading">Sending...</span>
+                                            <i class="icon-right-arrow"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="result"></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6">
+                        <div class="contact-one__right">
+                            <div class="section-title text-left sec-title-animation animation-style2">
+                                <div class="section-title__tagline-box">
+                                    <div class="section-title__tagline-shape-1"></div>
+                                    <span class="section-title__tagline">Get In Touch</span>
+                                    <div class="section-title__tagline-shape-2"></div>
+                                </div>
+                                <h2 class="section-title__title title-animation">Start the Conversation
+                                    <span>–</span><br><span>Reach Out Anytime</span>
+                                </h2>
+                            </div>
+                            <p class="contact-one__text">We're here to listen! Whether you have questions,<br> feedback,
+                                or
+                                just want to say hello, feel free to reach out. </p>
+                            <ul class="contact-one__list list-unstyled">
+                                <li>
+                                    <div class="icon">
+                                        <span class="icon-pin"></span>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Location</h4>
+                                        <p>1629 N. Dixie Avenue,
+                                            <br> Kentucky, 42701</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon">
+                                        <span class="icon-mail"></span>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Email Us</h4>
+                                        <p><a href="mailto:info&#64;techguru.com">info&#64;techguru.com</a></p>
+                                        <p><a href="mailto:support&#64;techguru.com">support&#64;techguru.com</a></p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon">
+                                        <span class="icon-phone-call"></span>
+                                    </div>
+                                    <div class="content">
+                                        <h4>Contact</h4>
+                                        <p>Tel: <a href="tel:1200456789000">+12 (00) 456 7890 00</a></p>
+                                        <p>Mob: <a href="tel:9900567780">+99 (00) 567 780</a></p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact One End -->
+
+        <!--FAQ Two Start-->
+        <section class="faq-two">
+            <div class="faq-two__shape-1">
+                <img src="assets/images/shapes/faq-two-shape-1.png" alt="">
+            </div>
+            <div class="faq-two__shape-2">
+                <img src="assets/images/shapes/faq-two-shape-2.png" alt="">
+            </div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-5">
+                        <div class="faq-two__left">
+                            <div class="section-title text-left sec-title-animation animation-style2">
+                                <div class="section-title__tagline-box">
+                                    <div class="section-title__tagline-shape-1"></div>
+                                    <span class="section-title__tagline">FAQS</span>
+                                    <div class="section-title__tagline-shape-2"></div>
+                                </div>
+                                <h2 class="section-title__title title-animation">Frequently Asked
+                                    <span>Questions</span>
+                                </h2>
+                            </div>
+                            <p class="faq-two__text">Get answers to the most common questions <br>about our products,
+                                services, and policies.</p>
+                            <div class="faq-two__bdr"></div>
+                            <div class="faq-two__contact">
+                                <div class="icon">
+                                    <span class="icon-customer-service-headset"></span>
+                                </div>
+                                <div class="content">
+                                    <span>Get Support</span>
+                                    <p><a href="tel:9900567780">99 (00) 567 780</a></p>
+                                </div>
+                            </div>
+                            <div class="faq-two__btn-box">
+                                <a href="#" class="thm-btn">Get in Touch<span class="icon-right-arrow"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-7">
+                        <div class="faq-two__right">
+                            <div class="accrodion-grp" data-grp-name="faq-one-accrodion">
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>What services does your IT consultancy agency provide?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p class="accrodion-content__text-1">We offer a wide range of IT consulting
+                                                services, including software
+                                                development, cloud computing solutions, cybersecurity, IT infrastructure
+                                                management, and digital transformation strategies tailored to your
+                                                business needs.</p>
+                                            <p class="accrodion-content__text-2">Our IT consulting services help
+                                                businesses improve efficiency, enhance
+                                                security, reduce operational costs, and stay ahead of technology trends.
+                                                We provide expert guidance to optimize your IT infrastructure and
+                                                implement innovative solutions.</p>
+                                        </div><!-- /.inner -->
+                                    </div>
+                                </div>
+                                <div class="accrodion  active">
+                                    <div class="accrodion-title">
+                                        <h4>How can IT consulting benefit my business?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p class="accrodion-content__text-1">We offer a wide range of IT consulting
+                                                services, including software
+                                                development, cloud computing solutions, cybersecurity, IT infrastructure
+                                                management, and digital transformation strategies tailored to your
+                                                business needs.</p>
+                                            <p class="accrodion-content__text-2">Our IT consulting services help
+                                                businesses improve efficiency, enhance
+                                                security, reduce operational costs, and stay ahead of technology trends.
+                                                We provide expert guidance to optimize your IT infrastructure and
+                                                implement innovative solutions.</p>
+                                        </div><!-- /.inner -->
+                                    </div>
+                                </div>
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>Do you offer customized IT solutions?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p class="accrodion-content__text-1">We offer a wide range of IT consulting
+                                                services, including software
+                                                development, cloud computing solutions, cybersecurity, IT infrastructure
+                                                management, and digital transformation strategies tailored to your
+                                                business needs.</p>
+                                            <p class="accrodion-content__text-2">Our IT consulting services help
+                                                businesses improve efficiency, enhance
+                                                security, reduce operational costs, and stay ahead of technology trends.
+                                                We provide expert guidance to optimize your IT infrastructure and
+                                                implement innovative solutions.</p>
+                                        </div><!-- /.inner -->
+                                    </div>
+                                </div>
+                                <div class="accrodion">
+                                    <div class="accrodion-title">
+                                        <h4>How do you ensure data security and compliance?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p class="accrodion-content__text-1">We offer a wide range of IT consulting
+                                                services, including software
+                                                development, cloud computing solutions, cybersecurity, IT infrastructure
+                                                management, and digital transformation strategies tailored to your
+                                                business needs.</p>
+                                            <p class="accrodion-content__text-2">Our IT consulting services help
+                                                businesses improve efficiency, enhance
+                                                security, reduce operational costs, and stay ahead of technology trends.
+                                                We provide expert guidance to optimize your IT infrastructure and
+                                                implement innovative solutions.</p>
+                                        </div><!-- /.inner -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--FAQ Two End-->
+
+        <!--Google Map Start-->
+        <section class="google-map-one">
+            <div class="container">
+                <div class="map-header">
+                    <h2 class="map-title">Find Us Here</h2>
+                    <p class="map-subtitle">Visit our office at 1629 N. Dixie Avenue, Kentucky, 42701</p>
+                </div>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3156.1765970825184!2d-85.87149492422826!3d37.70324171897183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8865f0c1c1b1c6b9%3A0x7e6d1e5a7c8d5a5!2s1629%20N%20Dixie%20Ave%2C%20Elizabethtown%2C%20KY%2042701%2C%20USA!5e0!3m2!1sen!2sus!4v1685123456789!5m2!1sen!2sus"
+                        class="google-map__one" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+        <!--Google Map End-->
+
+
+        <!-- Newsletter Two Start -->
+        <section class="newsletter-two">
+            <div class="newsletter-two__shape-1">
+                <img src="assets/images/shapes/newsletter-two-shape-1.png" alt="">
+            </div>
+            <div class="newsletter-two__shape-2 float-bob-x">
+                <img src="assets/images/shapes/newsletter-two-shape-2.png" alt="">
+            </div>
+            <div class="container">
+                <div class="newsletter-two__inner">
+                    <div class="newsletter-two__left">
+                        <h2 class="newsletter-two__title">Subcribe to Our Newsletter</h2>
+                        <p class="newsletter-two__text">Get the latest SEO tips and software insights straight to your
+                            inbox.</p>
+                    </div>
+                    <div class="newsletter-two__right">
+                        <form class="newsletter-two__form">
+                            <div class="newsletter-two__input">
+                                <input type="email" placeholder="Enter email address">
+                            </div>
+                            <button type="submit" class="thm-btn">Subscribe Now <span class="icon-right-arrow"></span>
+                            </button>
+                            <div class="checked-box">
+                                <input type="checkbox" name="skipper1" id="skipper" checked="">
+                                <label for="skipper"><span></span>by Subscribing. Your Accept Privacy
+                                    policy</label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Newsletter Two End -->
+
+
+
+
+
+
+
+
+    </div><!-- /.page-wrapper -->
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="index.html" aria-label="logo image"><img src="assets/images/resources/logo-2.png" width="150"
+                        alt="" /></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="fa fa-envelope"></i>
+                    <a href="mailto:needhelp&#64;techguru.com">needhelp&#64;techguru.com</a>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <a href="tel:666-888-0000">666 888 0000</a>
+                </li>
+            </ul><!-- /.mobile-nav__contact -->
+            <div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div><!-- /.mobile-nav__social -->
+            </div><!-- /.mobile-nav__top -->
+
+
+
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+    <!-- Search Popup Removed -->
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top">
+        <span class="scroll-to-top__wrapper"><span class="scroll-to-top__inner"></span></span>
+        <span class="scroll-to-top__text"> Go Back Top</span>
+    </a>
+
+
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jarallax.min.js"></script>
+    <script src="assets/js/jquery.ajaxchimp.min.js"></script>
+    <script src="assets/js/jquery.appear.min.js"></script>
+    <script src="assets/js/swiper.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/jquery.validate.min.js"></script>
+    <script src="assets/js/odometer.min.js"></script>
+    <script src="assets/js/wNumb.min.js"></script>
+    <script src="assets/js/wow.js"></script>
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/owl.carousel.min.js"></script>
+    <script src="assets/js/jquery-ui.js"></script>
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <script src="assets/js/twentytwenty.js"></script>
+    <script src="assets/js/jquery.event.move.js"></script>
+    <script src="assets/js/marquee.min.js"></script>
+    <script src="assets/js/jquery.circleType.js"></script>
+    <script src="assets/js/jquery.fittext.js"></script>
+    <script src="assets/js/jquery.lettering.min.js"></script>
+    <script src="assets/js/typed-2.0.11.js"></script>
+    <script src="assets/js/jquery-sidebar-content.js"></script>
+    <script src="assets/js/aos.js"></script>
+    <script src="assets/js/countdown.min.js"></script>
+
+
+
+
+    <script src="assets/js/gsap/gsap.js"></script>
+    <script src="assets/js/gsap/ScrollTrigger.js"></script>
+    <script src="assets/js/gsap/SplitText.js"></script>
+
+
+
+
+</div> <!-- End of custom-cursor div -->

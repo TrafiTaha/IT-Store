@@ -1,0 +1,480 @@
+<div class="settings-container">
+  <!-- Settings Header -->
+  <div class="dashboard-header enhanced">
+    <div class="dashboard-title-container">
+      <h1>Settings</h1>
+      <div class="dashboard-badge">Configuration</div>
+    </div>
+    <div class="welcome-message">
+      <i class="fas fa-sliders-h"></i>
+      <p>Configure your website settings, appearance, and preferences. Changes will be applied site-wide.</p>
+    </div>
+  </div>
+
+  <!-- Settings Content -->
+  <div class="settings-content">
+    <!-- Settings Navigation -->
+    <div class="settings-nav">
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSettingsTab === 'general'" (click)="setActiveSettingsTab('general')">
+            <i class="fas fa-cog"></i> General
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSettingsTab === 'appearance'" (click)="setActiveSettingsTab('appearance')">
+            <i class="fas fa-palette"></i> Appearance
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSettingsTab === 'seo'" (click)="setActiveSettingsTab('seo')">
+            <i class="fas fa-search"></i> SEO
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSettingsTab === 'notifications'" (click)="setActiveSettingsTab('notifications')">
+            <i class="fas fa-bell"></i> Notifications
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [class.active]="activeSettingsTab === 'backup'" (click)="setActiveSettingsTab('backup')">
+            <i class="fas fa-database"></i> Backup & Restore
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- General Settings -->
+    <div class="settings-panel" *ngIf="activeSettingsTab === 'general'">
+      <div class="settings-section">
+        <h3>Site Information</h3>
+        <div class="form-group">
+          <label for="siteName">Site Name</label>
+          <input type="text" id="siteName" class="form-control" [(ngModel)]="settings.general.siteName" placeholder="TechGuru">
+          <small class="form-text text-muted">This name will appear in the browser title and various places throughout the site.</small>
+        </div>
+        <div class="form-group">
+          <label for="siteDescription">Site Description</label>
+          <textarea id="siteDescription" class="form-control" [(ngModel)]="settings.general.siteDescription" rows="3" placeholder="Your IT solutions partner"></textarea>
+          <small class="form-text text-muted">A brief description of your website.</small>
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Contact Email</label>
+          <input type="email" id="contactEmail" class="form-control" [(ngModel)]="settings.general.contactEmail" placeholder="contact@example.com">
+          <small class="form-text text-muted">Primary email for contact forms and notifications.</small>
+        </div>
+        <div class="form-group">
+          <label for="phoneNumber">Phone Number</label>
+          <input type="tel" id="phoneNumber" class="form-control" [(ngModel)]="settings.general.phoneNumber" placeholder="+1 (123) 456-7890">
+          <small class="form-text text-muted">Primary contact phone number.</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Address Information</h3>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" class="form-control" [(ngModel)]="settings.general.address" rows="3" placeholder="123 Tech Street, IT City, 12345"></textarea>
+          <small class="form-text text-muted">Your business address.</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Social Media</h3>
+        <div class="form-group">
+          <label for="facebook">Facebook URL</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><i class="fab fa-facebook-f"></i></span>
+            </div>
+            <input type="url" id="facebook" class="form-control" [(ngModel)]="settings.general.socialMedia.facebook" placeholder="https://facebook.com/yourbusiness">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="twitter">Twitter URL</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><i class="fab fa-twitter"></i></span>
+            </div>
+            <input type="url" id="twitter" class="form-control" [(ngModel)]="settings.general.socialMedia.twitter" placeholder="https://twitter.com/yourbusiness">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="instagram">Instagram URL</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><i class="fab fa-instagram"></i></span>
+            </div>
+            <input type="url" id="instagram" class="form-control" [(ngModel)]="settings.general.socialMedia.instagram" placeholder="https://instagram.com/yourbusiness">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="linkedin">LinkedIn URL</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text"><i class="fab fa-linkedin-in"></i></span>
+            </div>
+            <input type="url" id="linkedin" class="form-control" [(ngModel)]="settings.general.socialMedia.linkedin" placeholder="https://linkedin.com/company/yourbusiness">
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Business Hours</h3>
+        <div class="business-hours">
+          <div class="business-day" *ngFor="let day of businessDays">
+            <div class="day-name">{{ day.name }}</div>
+            <div class="day-hours">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" [id]="'open-' + day.key" [(ngModel)]="settings.general.businessHours[day.key].isOpen">
+                <label class="form-check-label" [for]="'open-' + day.key">Open</label>
+              </div>
+              <div class="hours-inputs" *ngIf="settings.general.businessHours[day.key].isOpen">
+                <div class="input-group">
+                  <input type="time" class="form-control" [(ngModel)]="settings.general.businessHours[day.key].openTime">
+                  <div class="input-group-append input-group-prepend">
+                    <span class="input-group-text">to</span>
+                  </div>
+                  <input type="time" class="form-control" [(ngModel)]="settings.general.businessHours[day.key].closeTime">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" (click)="saveGeneralSettings()">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetGeneralSettings()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Appearance Settings -->
+    <div class="settings-panel" *ngIf="activeSettingsTab === 'appearance'">
+      <div class="settings-section">
+        <h3>Theme Settings</h3>
+        <div class="form-group">
+          <label>Default Theme</label>
+          <div class="theme-options">
+            <div class="theme-option" [class.active]="settings.appearance.defaultTheme === 'light'" (click)="settings.appearance.defaultTheme = 'light'">
+              <div class="theme-preview light-theme-preview">
+                <div class="preview-header"></div>
+                <div class="preview-sidebar"></div>
+                <div class="preview-content"></div>
+              </div>
+              <div class="theme-label">Light</div>
+            </div>
+            <div class="theme-option" [class.active]="settings.appearance.defaultTheme === 'dark'" (click)="settings.appearance.defaultTheme = 'dark'">
+              <div class="theme-preview dark-theme-preview">
+                <div class="preview-header"></div>
+                <div class="preview-sidebar"></div>
+                <div class="preview-content"></div>
+              </div>
+              <div class="theme-label">Dark</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Primary Color</label>
+          <div class="color-picker">
+            <div class="color-option" *ngFor="let color of colorOptions"
+                [style.background-color]="color.value"
+                [class.active]="settings.appearance.primaryColor === color.value"
+                (click)="settings.appearance.primaryColor = color.value">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customCss">Custom CSS</label>
+          <textarea id="customCss" class="form-control code-editor" [(ngModel)]="settings.appearance.customCss" rows="6" placeholder="/* Add your custom CSS here */"></textarea>
+          <small class="form-text text-muted">Advanced: Add custom CSS to override the default styles.</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Logo & Favicon</h3>
+        <div class="form-group">
+          <label>Logo</label>
+          <div class="logo-preview">
+            <img [src]="settings.appearance.logo || 'assets/images/resources/logo-1.png'" alt="Site Logo">
+          </div>
+          <div class="custom-file mt-2">
+            <input type="file" class="custom-file-input" id="logoUpload" (change)="onLogoChange($event)">
+            <label class="custom-file-label" for="logoUpload">Choose file</label>
+          </div>
+          <small class="form-text text-muted">Recommended size: 200x60 pixels, PNG or SVG format.</small>
+        </div>
+
+        <div class="form-group">
+          <label>Favicon</label>
+          <div class="favicon-preview">
+            <img [src]="settings.appearance.favicon || 'assets/images/favicon.ico'" alt="Favicon">
+          </div>
+          <div class="custom-file mt-2">
+            <input type="file" class="custom-file-input" id="faviconUpload" (change)="onFaviconChange($event)">
+            <label class="custom-file-label" for="faviconUpload">Choose file</label>
+          </div>
+          <small class="form-text text-muted">Recommended size: 32x32 pixels, ICO or PNG format.</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" (click)="saveAppearanceSettings()">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetAppearanceSettings()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- SEO Settings -->
+    <div class="settings-panel" *ngIf="activeSettingsTab === 'seo'">
+      <div class="settings-section">
+        <h3>Search Engine Optimization</h3>
+        <div class="form-group">
+          <label for="metaTitle">Default Meta Title</label>
+          <input type="text" id="metaTitle" class="form-control" [(ngModel)]="settings.seo.metaTitle" placeholder="TechGuru - IT Solutions & Services">
+          <small class="form-text text-muted">The title that appears in search engine results (50-60 characters recommended).</small>
+        </div>
+        <div class="form-group">
+          <label for="metaDescription">Default Meta Description</label>
+          <textarea id="metaDescription" class="form-control" [(ngModel)]="settings.seo.metaDescription" rows="3" placeholder="TechGuru provides professional IT services and solutions for businesses of all sizes."></textarea>
+          <small class="form-text text-muted">The description that appears in search engine results (150-160 characters recommended).</small>
+        </div>
+        <div class="form-group">
+          <label for="metaKeywords">Meta Keywords</label>
+          <input type="text" id="metaKeywords" class="form-control" [(ngModel)]="settings.seo.metaKeywords" placeholder="IT services, tech solutions, web development, cybersecurity">
+          <small class="form-text text-muted">Comma-separated keywords related to your business (less important for modern SEO).</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Social Media Sharing</h3>
+        <div class="form-group">
+          <label for="ogTitle">Open Graph Title</label>
+          <input type="text" id="ogTitle" class="form-control" [(ngModel)]="settings.seo.ogTitle" placeholder="TechGuru - IT Solutions & Services">
+          <small class="form-text text-muted">Title used when sharing on social media.</small>
+        </div>
+        <div class="form-group">
+          <label for="ogDescription">Open Graph Description</label>
+          <textarea id="ogDescription" class="form-control" [(ngModel)]="settings.seo.ogDescription" rows="3" placeholder="Professional IT services and solutions for businesses of all sizes."></textarea>
+          <small class="form-text text-muted">Description used when sharing on social media.</small>
+        </div>
+        <div class="form-group">
+          <label>Open Graph Image</label>
+          <div class="og-image-preview">
+            <img [src]="settings.seo.ogImage || 'assets/images/resources/og-image.jpg'" alt="OG Image">
+          </div>
+          <div class="custom-file mt-2">
+            <input type="file" class="custom-file-input" id="ogImageUpload" (change)="onOgImageChange($event)">
+            <label class="custom-file-label" for="ogImageUpload">Choose file</label>
+          </div>
+          <small class="form-text text-muted">Recommended size: 1200x630 pixels.</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Advanced SEO</h3>
+        <div class="form-group">
+          <label for="robotsTxt">robots.txt Content</label>
+          <textarea id="robotsTxt" class="form-control code-editor" [(ngModel)]="settings.seo.robotsTxt" rows="6" placeholder="User-agent: *
+Allow: /
+Disallow: /admin/"></textarea>
+          <small class="form-text text-muted">Instructions for search engine crawlers.</small>
+        </div>
+        <div class="form-group">
+          <label for="googleAnalyticsId">Google Analytics ID</label>
+          <input type="text" id="googleAnalyticsId" class="form-control" [(ngModel)]="settings.seo.googleAnalyticsId" placeholder="UA-XXXXXXXXX-X or G-XXXXXXXXXX">
+          <small class="form-text text-muted">Your Google Analytics tracking ID.</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" (click)="saveSeoSettings()">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetSeoSettings()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Notifications Settings -->
+    <div class="settings-panel" *ngIf="activeSettingsTab === 'notifications'">
+      <div class="settings-section">
+        <h3>Email Notifications</h3>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="newUserNotification" [(ngModel)]="settings.notifications.newUser">
+            <label class="custom-control-label" for="newUserNotification">New User Registration</label>
+          </div>
+          <small class="form-text text-muted">Receive an email when a new user registers.</small>
+        </div>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="newMessageNotification" [(ngModel)]="settings.notifications.newMessage">
+            <label class="custom-control-label" for="newMessageNotification">New Contact Message</label>
+          </div>
+          <small class="form-text text-muted">Receive an email when someone submits a contact form.</small>
+        </div>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="newOrderNotification" [(ngModel)]="settings.notifications.newOrder">
+            <label class="custom-control-label" for="newOrderNotification">New Order</label>
+          </div>
+          <small class="form-text text-muted">Receive an email when a new order is placed.</small>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Admin Notifications</h3>
+        <div class="form-group">
+          <div class="custom-control custom-switch">
+            <input type="checkbox" class="custom-control-input" id="browserNotifications" [(ngModel)]="settings.notifications.browserNotifications">
+            <label class="custom-control-label" for="browserNotifications">Browser Notifications</label>
+          </div>
+          <small class="form-text text-muted">Show browser notifications for important events when you're logged in.</small>
+        </div>
+        <div class="form-group">
+          <label for="notificationEmail">Notification Email</label>
+          <input type="email" id="notificationEmail" class="form-control" [(ngModel)]="settings.notifications.email" placeholder="admin@example.com">
+          <small class="form-text text-muted">Email address to receive administrative notifications.</small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" (click)="saveNotificationSettings()">
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="resetNotificationSettings()">
+          <i class="fas fa-undo"></i> Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Backup & Restore Settings -->
+    <div class="settings-panel" *ngIf="activeSettingsTab === 'backup'">
+      <div class="settings-section">
+        <h3>Database Backup</h3>
+        <p class="settings-description">Create a backup of your database to protect your data. You can restore from a backup if needed.</p>
+
+        <div class="backup-actions">
+          <button type="button" class="btn btn-primary" (click)="createBackup()">
+            <i class="fas fa-download"></i> Create Backup
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="scheduleBackup()">
+            <i class="fas fa-calendar-alt"></i> Schedule Backups
+          </button>
+        </div>
+
+        <div class="backup-schedule" *ngIf="showBackupSchedule">
+          <h4>Backup Schedule</h4>
+          <div class="form-group">
+            <label for="backupFrequency">Frequency</label>
+            <select id="backupFrequency" class="form-control" [(ngModel)]="settings.backup.frequency">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="settings.backup.frequency === 'weekly'">
+            <label for="backupDay">Day of Week</label>
+            <select id="backupDay" class="form-control" [(ngModel)]="settings.backup.dayOfWeek">
+              <option value="0">Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="settings.backup.frequency === 'monthly'">
+            <label for="backupDate">Day of Month</label>
+            <select id="backupDate" class="form-control" [(ngModel)]="settings.backup.dayOfMonth">
+              <option *ngFor="let day of daysOfMonth" [value]="day">{{ day }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="backupTime">Time</label>
+            <input type="time" id="backupTime" class="form-control" [(ngModel)]="settings.backup.time">
+          </div>
+          <div class="form-group">
+            <div class="custom-control custom-switch">
+              <input type="checkbox" class="custom-control-input" id="backupNotification" [(ngModel)]="settings.backup.sendNotification">
+              <label class="custom-control-label" for="backupNotification">Send notification when backup completes</label>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" (click)="saveBackupSchedule()">
+              <i class="fas fa-save"></i> Save Schedule
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="cancelBackupSchedule()">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Recent Backups</h3>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Size</th>
+                <th>Type</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let backup of backups">
+                <td>{{ backup.date | date:'medium' }}</td>
+                <td>{{ backup.size }}</td>
+                <td>{{ backup.type }}</td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-sm btn-primary" (click)="downloadBackup(backup)">
+                      <i class="fas fa-download"></i> Download
+                    </button>
+                    <button type="button" class="btn btn-sm btn-warning" (click)="restoreBackup(backup)">
+                      <i class="fas fa-undo"></i> Restore
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger" (click)="deleteBackup(backup)">
+                      <i class="fas fa-trash"></i> Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr *ngIf="backups.length === 0">
+                <td colspan="4" class="text-center">No backups available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Restore from Backup</h3>
+        <p class="settings-description">Upload a backup file to restore your database. <strong>Warning:</strong> This will overwrite your current data.</p>
+        <div class="custom-file">
+          <input type="file" class="custom-file-input" id="backupUpload" (change)="onBackupFileSelected($event)">
+          <label class="custom-file-label" for="backupUpload">Choose backup file</label>
+        </div>
+        <div class="form-actions mt-3">
+          <button type="button" class="btn btn-warning" [disabled]="!backupFile" (click)="restoreFromFile()">
+            <i class="fas fa-upload"></i> Restore from File
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,924 @@
+<div class="admin-dashboard">
+  <!-- Confirmation Dialog -->
+  <div class="confirm-dialog-overlay" *ngIf="showConfirmDialog">
+    <div class="confirm-dialog">
+      <div class="confirm-dialog-header">
+        <h3>{{ confirmDialogTitle }}</h3>
+        <button type="button" class="close-btn" (click)="closeConfirmDialog()">&times;</button>
+      </div>
+      <div class="confirm-dialog-body">
+        <p>{{ confirmDialogMessage }}</p>
+      </div>
+      <div class="confirm-dialog-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeConfirmDialog()">Cancel</button>
+        <button type="button" class="btn btn-danger" (click)="confirmDialogAction()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Toggle Button - visible on all screen sizes -->
+  <button class="btn-toggle-sidebar" (click)="toggleSidebar()">
+    <i class="fas" [ngClass]="showSidebar ? 'fa-times' : 'fa-bars'"></i>
+  </button>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Enhanced Sidebar -->
+      <div class="col-md-3 col-lg-2 d-md-block sidebar" [class.show]="showSidebar">
+        <div class="sidebar-sticky">
+          <div class="sidebar-header">
+            <div class="sidebar-logo">
+              <img src="assets/images/resources/logo-1.png" alt="TechGuru Logo">
+            </div>
+            <h3>Admin Panel</h3>
+            <p *ngIf="currentUser">Welcome, {{ currentUser.name }}</p>
+          </div>
+
+          <!-- Dashboard Navigation Section -->
+          <div class="sidebar-section">
+            <h4 class="sidebar-section-title">Dashboard</h4>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'overview'" (click)="setActiveTab('overview')">
+                  <i class="fas fa-tachometer-alt"></i>
+                  <span>Overview</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">
+                  <i class="fas fa-users"></i>
+                  <span>Users</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'services'" (click)="setActiveTab('services')">
+                  <i class="fas fa-cogs"></i>
+                  <span>Services</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/admin/products">
+                  <i class="fas fa-shopping-cart"></i>
+                  <span>Products</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Content Management Section -->
+          <div class="sidebar-section">
+            <h4 class="sidebar-section-title">Content</h4>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <i class="fas fa-image"></i>
+                  <span>Banners</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#">
+                  <i class="fas fa-quote-left"></i>
+                  <span>Testimonials</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'messages'" (click)="setActiveTab('messages')">
+                  <i class="fas fa-envelope"></i>
+                  <span>Messages</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" [class.active]="activeTab === 'settings'" (click)="setActiveTab('settings')">
+                  <i class="fas fa-sliders-h"></i>
+                  <span>Settings</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Site Navigation Section -->
+          <div class="sidebar-section">
+            <h4 class="sidebar-section-title">Site Navigation</h4>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/">
+                  <i class="fas fa-home"></i>
+                  <span>Home</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/about">
+                  <i class="fas fa-info-circle"></i>
+                  <span>About</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/services">
+                  <i class="fas fa-concierge-bell"></i>
+                  <span>Services</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/portfolio">
+                  <i class="fas fa-briefcase"></i>
+                  <span>Portfolio</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/testimonial">
+                  <i class="fas fa-star"></i>
+                  <span>Testimonials</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" routerLink="/contact">
+                  <i class="fas fa-envelope"></i>
+                  <span>Contact</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Theme Toggle -->
+          <div class="sidebar-section theme-section">
+            <h4 class="sidebar-section-title">Appearance</h4>
+            <div class="theme-toggle-container">
+              <button class="theme-toggle-btn" (click)="setLightTheme()" [class.active-theme]="!isDarkTheme">
+                <i class="fas fa-sun"></i>
+                <span>Light</span>
+              </button>
+              <button class="theme-toggle-btn" (click)="setDarkTheme()" [class.active-theme]="isDarkTheme">
+                <i class="fas fa-moon"></i>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sidebar Footer -->
+          <div class="sidebar-footer">
+            <button class="btn-logout" (click)="logout()">
+              <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+            <a class="btn-return-site" routerLink="/home">
+              <i class="fas fa-external-link-alt"></i> Return to Site
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+        <!-- Dashboard Overview Tab -->
+        <div *ngIf="activeTab === 'overview'">
+          <div class="dashboard-header enhanced">
+            <div class="dashboard-title-container">
+              <h1>Dashboard Overview</h1>
+              <div class="dashboard-badge">Admin</div>
+            </div>
+            <div class="welcome-message">
+              <i class="fas fa-hand-sparkles"></i>
+              <p>Welcome, <strong>{{ currentUser?.name || 'Administrator' }}</strong>! Manage your website content, users, and services from this central dashboard.</p>
+            </div>
+          </div>
+
+          <div class="stats-cards">
+            <div class="row">
+              <div class="col-md-3">
+                <div class="stat-card users-card">
+                  <div class="stat-card-icon">
+                    <i class="fas fa-users"></i>
+                  </div>
+                  <div class="stat-card-content">
+                    <h3>{{ users.length }}</h3>
+                    <p>Total Users</p>
+                    <div class="stat-trend up">
+                      <i class="fas fa-arrow-up"></i> 12% <span>vs last month</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stat-card services-card">
+                  <div class="stat-card-icon">
+                    <i class="fas fa-cogs"></i>
+                  </div>
+                  <div class="stat-card-content">
+                    <h3>{{ services.length }}</h3>
+                    <p>Services</p>
+                    <div class="stat-trend up">
+                      <i class="fas fa-arrow-up"></i> 5% <span>vs last month</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stat-card products-card">
+                  <div class="stat-card-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                  </div>
+                  <div class="stat-card-content">
+                    <h3>8</h3>
+                    <p>Products</p>
+                    <div class="stat-trend up">
+                      <i class="fas fa-arrow-up"></i> 18% <span>vs last month</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="stat-card messages-card">
+                  <div class="stat-card-icon">
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div class="stat-card-content">
+                    <h3>{{ messages.length }}</h3>
+                    <p>Messages</p>
+                    <div class="stat-trend" [class.up]="messages.length > 0" [class.down]="messages.length === 0">
+                      <i class="fas" [class.fa-arrow-up]="messages.length > 0" [class.fa-arrow-down]="messages.length === 0"></i>
+                      {{ messages.length > 0 ? 'New messages' : 'No new messages' }}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales & Analytics Section -->
+          <div class="analytics-section">
+            <div class="row">
+              <!-- Sales Chart -->
+              <div class="col-md-8">
+                <div class="chart-container">
+                  <div class="chart-header">
+                    <h2>Sales Overview</h2>
+                    <div class="chart-actions">
+                      <button class="btn-chart-period active" (click)="updateChartPeriod('week')">Week</button>
+                      <button class="btn-chart-period" (click)="updateChartPeriod('month')">Month</button>
+                      <button class="btn-chart-period" (click)="updateChartPeriod('year')">Year</button>
+                    </div>
+                  </div>
+                  <div class="chart-body">
+                    <canvas baseChart #salesChart
+                      [data]="salesChartData"
+                      [options]="salesChartOptions"
+                      [type]="'line'"
+                      [legend]="false">
+                    </canvas>
+                  </div>
+                  <div class="chart-summary">
+                    <div class="summary-item">
+                      <span class="summary-title">Total Sales</span>
+                      <span class="summary-value">$24,568</span>
+                      <span class="summary-change up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-title">Avg. Order</span>
+                      <span class="summary-value">$340</span>
+                      <span class="summary-change up"><i class="fas fa-arrow-up"></i> 3.2%</span>
+                    </div>
+                    <div class="summary-item">
+                      <span class="summary-title">Conversion</span>
+                      <span class="summary-value">3.8%</span>
+                      <span class="summary-change down"><i class="fas fa-arrow-down"></i> 1.1%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- User Distribution -->
+              <div class="col-md-4">
+                <div class="chart-container">
+                  <div class="chart-header">
+                    <h2>User Distribution</h2>
+                  </div>
+                  <div class="chart-body">
+                    <canvas baseChart #userChart
+                      [data]="userChartData"
+                      [options]="userChartOptions"
+                      [type]="'doughnut'"
+                      [legend]="false">
+                    </canvas>
+                  </div>
+                  <div class="chart-legend">
+                    <div class="legend-item">
+                      <span class="legend-color" style="background-color: rgba(79, 70, 229, 0.8);"></span>
+                      <span class="legend-label">Admin</span>
+                      <span class="legend-value">{{ getAdminCount() }}</span>
+                    </div>
+                    <div class="legend-item">
+                      <span class="legend-color" style="background-color: rgba(59, 130, 246, 0.8);"></span>
+                      <span class="legend-label">Regular Users</span>
+                      <span class="legend-value">{{ getRegularUserCount() }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product Performance -->
+          <div class="product-performance">
+            <div class="section-header">
+              <h2>Product Performance</h2>
+              <button class="btn btn-sm btn-view-all" routerLink="/admin/products">
+                View All <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="chart-container">
+                  <div class="chart-header">
+                    <h3>Top Categories</h3>
+                  </div>
+                  <div class="chart-body">
+                    <canvas baseChart #categoryChart
+                      [data]="categoryChartData"
+                      [options]="categoryChartOptions"
+                      [type]="'bar'"
+                      [legend]="false">
+                    </canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="chart-container">
+                  <div class="chart-header">
+                    <h3>Top Selling Products</h3>
+                    <div class="chart-actions">
+                      <button class="btn-chart-period active">Monthly</button>
+                      <button class="btn-chart-period">Quarterly</button>
+                    </div>
+                  </div>
+                  <div class="top-products">
+                    <div class="product-item">
+                      <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1168&q=80" alt="Laptop">
+                      </div>
+                      <div class="product-info">
+                        <h4>Pro Series Laptop X1</h4>
+                        <div class="product-meta">
+                          <span class="product-category">Laptops</span>
+                          <span class="product-price">$1,299</span>
+                        </div>
+                        <div class="product-progress">
+                          <div class="progress-bar" style="width: 85%;"></div>
+                        </div>
+                      </div>
+                      <div class="product-sales">
+                        <span class="sales-value">85%</span>
+                        <span class="sales-label">of target</span>
+                      </div>
+                    </div>
+                    <div class="product-item">
+                      <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1616763355548-1b606f439f86?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Monitor">
+                      </div>
+                      <div class="product-info">
+                        <h4>Ultra HD Monitor 27"</h4>
+                        <div class="product-meta">
+                          <span class="product-category">Monitors</span>
+                          <span class="product-price">$349</span>
+                        </div>
+                        <div class="product-progress">
+                          <div class="progress-bar" style="width: 72%;"></div>
+                        </div>
+                      </div>
+                      <div class="product-sales">
+                        <span class="sales-value">72%</span>
+                        <span class="sales-label">of target</span>
+                      </div>
+                    </div>
+                    <div class="product-item">
+                      <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=765&q=80" alt="Gaming Mouse">
+                      </div>
+                      <div class="product-info">
+                        <h4>Wireless Gaming Mouse</h4>
+                        <div class="product-meta">
+                          <span class="product-category">Accessories</span>
+                          <span class="product-price">$89</span>
+                        </div>
+                        <div class="product-progress">
+                          <div class="progress-bar" style="width: 64%;"></div>
+                        </div>
+                      </div>
+                      <div class="product-sales">
+                        <span class="sales-value">64%</span>
+                        <span class="sales-label">of target</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <h2>Quick Actions</h2>
+            <div class="row">
+              <div class="col-md-4">
+                <div class="action-card" (click)="setActiveTab('users')">
+                  <div class="action-card-icon">
+                    <i class="fas fa-users"></i>
+                  </div>
+                  <div class="action-card-content">
+                    <h4>Manage Users</h4>
+                    <p>Add, edit, or remove user accounts</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="action-card" (click)="setActiveTab('services')">
+                  <div class="action-card-icon">
+                    <i class="fas fa-cogs"></i>
+                  </div>
+                  <div class="action-card-content">
+                    <h4>Manage Services</h4>
+                    <p>Update your service offerings</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="action-card" routerLink="/admin/products">
+                  <div class="action-card-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                  </div>
+                  <div class="action-card-content">
+                    <h4>Manage Products</h4>
+                    <p>Add or update IT products</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recent-activity">
+            <h2>Recent Activity</h2>
+            <div class="activity-timeline">
+              <div class="activity-item">
+                <div class="activity-icon create-icon">
+                  <i class="fas fa-plus"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>New Product Added</h4>
+                  <p>Pro Series Laptop X1 was added to the store</p>
+                  <span class="activity-time">Today, 10:30 AM</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon update-icon">
+                  <i class="fas fa-edit"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>Service Updated</h4>
+                  <p>Cloud Solutions service was updated</p>
+                  <span class="activity-time">Yesterday, 3:45 PM</span>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon delete-icon">
+                  <i class="fas fa-trash"></i>
+                </div>
+                <div class="activity-content">
+                  <h4>User Deleted</h4>
+                  <p>User account for John Doe was removed</p>
+                  <span class="activity-time">May 10, 2023, 11:15 AM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Management Tab -->
+        <div *ngIf="activeTab === 'users'">
+          <div class="dashboard-header enhanced">
+            <div class="dashboard-title-container">
+              <h1>User Management</h1>
+              <div class="dashboard-badge">Users</div>
+            </div>
+            <div class="welcome-message">
+              <i class="fas fa-users-cog"></i>
+              <p>Manage all user accounts and permissions. Add new users, edit existing ones, or remove accounts as needed.</p>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger" *ngIf="userError">
+            <i class="fas fa-exclamation-circle"></i> {{ userError }}
+            <button type="button" class="close-btn" (click)="userError = ''">&times;</button>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div class="loading-container" *ngIf="loadingUsers">
+            <div class="loading-spinner"></div>
+            <p>Loading users...</p>
+          </div>
+
+          <!-- User Editing Form -->
+          <div class="edit-form-container" *ngIf="editingUser">
+            <h3>Edit User</h3>
+            <form (ngSubmit)="updateUser()">
+              <div class="form-group">
+                <label for="userName">Name</label>
+                <input type="text" id="userName" class="form-control" [(ngModel)]="editingUser.name" name="name" required placeholder="Enter user's full name">
+              </div>
+              <div class="form-group">
+                <label for="userEmail">Email</label>
+                <input type="email" id="userEmail" class="form-control" [(ngModel)]="editingUser.email" name="email" required placeholder="Enter user's email address">
+                <small class="form-text">This email will be used for login and notifications</small>
+              </div>
+              <div class="form-group">
+                <label for="userRole">Role</label>
+                <select id="userRole" class="form-control" [(ngModel)]="editingUser.role" name="role">
+                  <option value="user">Regular User</option>
+                  <option value="admin">Administrator</option>
+                </select>
+                <small class="form-text">Administrators have full access to the dashboard and all management features</small>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="cancelEditUser()">
+                  <i class="fas fa-times"></i> Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save"></i> Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Users Table -->
+          <div class="table-container" *ngIf="!loadingUsers && !editingUser">
+            <div class="table-header">
+              <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-return me-3" (click)="setActiveTab('overview')">
+                  <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>User Accounts <span class="badge badge-info">{{users.length}}</span></h3>
+              </div>
+              <div class="table-actions">
+                <button type="button" class="btn btn-refresh" (click)="loadUsers()">
+                  <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-debug" (click)="logState()" *ngIf="debug">
+                  <i class="fas fa-bug"></i> Debug
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let user of users">
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="user.role === UserRole.ADMIN ? 'badge-admin' : 'badge-user'">
+                        {{ user.role }}
+                      </span>
+                    </td>
+                    <td>{{ user.createdAt | date:'medium' }}</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-sm btn-edit" (click)="editUser(user)" title="Edit user">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-delete" (click)="confirmDeleteUser(user)" title="Delete user">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- No Users Message -->
+            <div class="no-data-message" *ngIf="users.length === 0">
+              <i class="fas fa-users"></i>
+              <p>No users found.</p>
+              <button type="button" class="btn btn-primary mt-3" (click)="loadFallbackUsers()">
+                <i class="fas fa-plus"></i> Load Sample Users
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services Management Tab -->
+        <div *ngIf="activeTab === 'services'">
+          <div class="dashboard-header enhanced">
+            <div class="dashboard-title-container">
+              <h1>Services Management</h1>
+              <div class="dashboard-badge">Services</div>
+            </div>
+            <div class="welcome-message">
+              <i class="fas fa-cogs"></i>
+              <p>Manage your service offerings. Create new services, update existing ones, or remove services that are no longer offered.</p>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger" *ngIf="serviceError">
+            <i class="fas fa-exclamation-circle"></i> {{ serviceError }}
+            <button type="button" class="close-btn" (click)="serviceError = ''">&times;</button>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div class="loading-container" *ngIf="loadingServices">
+            <div class="loading-spinner"></div>
+            <p>Loading services...</p>
+          </div>
+
+          <!-- Service Editing Form -->
+          <div class="edit-form-container" *ngIf="editingService">
+            <h3>Edit Service</h3>
+            <form (ngSubmit)="updateService()">
+              <div class="form-group">
+                <label for="serviceTitle">Title</label>
+                <input type="text" id="serviceTitle" class="form-control" [(ngModel)]="editingService.title" name="title" required>
+              </div>
+              <div class="form-group">
+                <label for="serviceDescription">Description</label>
+                <textarea id="serviceDescription" class="form-control" [(ngModel)]="editingService.description" name="description" rows="3" required></textarea>
+              </div>
+              <div class="form-group">
+                <label for="serviceIcon">Icon</label>
+                <input type="text" id="serviceIcon" class="form-control" [(ngModel)]="editingService.icon" name="icon" required>
+                <small class="form-text text-muted">Enter an icon class (e.g., icon-technical-support)</small>
+              </div>
+              <div class="form-group">
+                <label>Features</label>
+                <div class="feature-fields">
+                  <div class="feature-field" *ngFor="let feature of editingService.features; let i = index">
+                    <input type="text" class="form-control" [(ngModel)]="editingService.features[i]" [name]="'feature' + i" required>
+                    <button type="button" class="btn btn-sm btn-remove" (click)="removeFeatureField(i)" *ngIf="editingService.features.length > 1">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-add" (click)="addFeatureField()">
+                  <i class="fas fa-plus"></i> Add Feature
+                </button>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="cancelEditService()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Update Service</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- New Service Form -->
+          <div class="new-form-container" *ngIf="!editingService">
+            <div class="accordion">
+              <div class="accordion-header" (click)="showNewServiceForm = !showNewServiceForm">
+                <h3>Add New Service</h3>
+                <i class="fas" [ngClass]="showNewServiceForm ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+              </div>
+              <div class="accordion-body" [ngClass]="{'show': showNewServiceForm}">
+                <form (ngSubmit)="createService()">
+                  <div class="form-group">
+                    <label for="newServiceTitle">Title</label>
+                    <input type="text" id="newServiceTitle" class="form-control" [(ngModel)]="newService.title" name="title" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="newServiceDescription">Description</label>
+                    <textarea id="newServiceDescription" class="form-control" [(ngModel)]="newService.description" name="description" rows="3" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="newServiceIcon">Icon</label>
+                    <input type="text" id="newServiceIcon" class="form-control" [(ngModel)]="newService.icon" name="icon" required>
+                    <small class="form-text text-muted">Enter an icon class (e.g., icon-technical-support)</small>
+                  </div>
+                  <div class="form-group">
+                    <label>Features</label>
+                    <div class="feature-fields">
+                      <div class="feature-field" *ngFor="let feature of newService.features; let i = index">
+                        <input type="text" class="form-control" [(ngModel)]="newService.features[i]" [name]="'newFeature' + i" required>
+                        <button type="button" class="btn btn-sm btn-remove" (click)="removeFeatureField(i)" *ngIf="newService.features.length > 1">
+                          <i class="fas fa-times"></i>
+                        </button>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-add" (click)="addFeatureField()">
+                      <i class="fas fa-plus"></i> Add Feature
+                    </button>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Create Service</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services Table -->
+          <div class="table-container">
+            <div class="table-header">
+              <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-return me-3" (click)="setActiveTab('overview')">
+                  <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>Services <span class="badge badge-info">{{services.length}}</span></h3>
+              </div>
+              <div class="table-actions">
+                <button type="button" class="btn btn-refresh" (click)="loadServices()">
+                  <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-add-new" (click)="showNewServiceForm = true">
+                  <i class="fas fa-plus"></i> Add New
+                </button>
+                <button type="button" class="btn btn-debug" (click)="logState()" *ngIf="debug">
+                  <i class="fas fa-bug"></i> Debug
+                </button>
+              </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="loading-container" *ngIf="loadingServices">
+              <div class="loading-spinner"></div>
+              <p>Loading services...</p>
+            </div>
+
+            <div class="table-responsive" *ngIf="!loadingServices">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Icon</th>
+                    <th>Features</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let service of services">
+                    <td>{{ service.title }}</td>
+                    <td>{{ service.description | slice:0:50 }}{{ service.description.length > 50 ? '...' : '' }}</td>
+                    <td><i class="{{ service.icon }}"></i> {{ service.icon }}</td>
+                    <td>{{ service.features.length }} features</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-sm btn-edit" (click)="editService(service)" title="Edit service">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button type="button" class="btn btn-sm btn-delete" (click)="confirmDeleteService(service)" title="Delete service">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- No Services Message -->
+            <div class="no-data-message" *ngIf="!loadingServices && services.length === 0">
+              <i class="fas fa-cogs"></i>
+              <p>No services found. Add your first service to get started!</p>
+              <button type="button" class="btn btn-primary mt-3" (click)="showNewServiceForm = true">
+                <i class="fas fa-plus"></i> Add New Service
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Tab -->
+        <div *ngIf="activeTab === 'messages'">
+          <div class="dashboard-header enhanced">
+            <div class="dashboard-title-container">
+              <h1>Message Management</h1>
+              <div class="dashboard-badge">Messages</div>
+            </div>
+            <div class="welcome-message">
+              <i class="fas fa-envelope-open-text"></i>
+              <p>View and manage contact form messages from your website visitors. Respond to inquiries and track communication history.</p>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div class="alert alert-danger" *ngIf="messageError">
+            <i class="fas fa-exclamation-circle"></i> {{ messageError }}
+            <button type="button" class="close-btn" (click)="messageError = ''">&times;</button>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div class="loading-container" *ngIf="loadingMessages">
+            <div class="loading-spinner"></div>
+            <p>Loading messages...</p>
+          </div>
+
+          <!-- Message Detail View -->
+          <div class="message-detail" *ngIf="selectedMessage">
+            <div class="message-detail-header">
+              <button type="button" class="btn btn-return" (click)="selectedMessage = null">
+                <i class="fas fa-arrow-left"></i> Back to Messages
+              </button>
+              <div class="message-actions">
+                <button type="button" class="btn btn-primary" (click)="markMessageAsReplied(selectedMessage._id!)">
+                  <i class="fas fa-reply"></i> Mark as Replied
+                </button>
+                <button type="button" class="btn btn-danger" (click)="deleteMessage(selectedMessage._id!)">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+
+            <div class="message-detail-content">
+              <div class="message-meta">
+                <div class="message-sender">
+                  <h3>{{ selectedMessage.name }}</h3>
+                  <p><a href="mailto:{{ selectedMessage.email }}">{{ selectedMessage.email }}</a></p>
+                </div>
+                <div class="message-info">
+                  <span class="message-date">{{ selectedMessage.createdAt | date:'medium' }}</span>
+                  <span class="message-status" [ngClass]="selectedMessage.status">
+                    {{ selectedMessage.status }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="message-subject">
+                <h4>{{ selectedMessage.subject }}</h4>
+              </div>
+
+              <div class="message-body">
+                <p>{{ selectedMessage.message }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Messages Table -->
+          <div class="table-container" *ngIf="!loadingMessages && !selectedMessage">
+            <div class="table-header">
+              <div class="d-flex align-items-center">
+                <button type="button" class="btn btn-return me-3" (click)="setActiveTab('overview')">
+                  <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>Contact Messages <span class="badge badge-info">{{messages.length}}</span></h3>
+              </div>
+              <div class="table-actions">
+                <button type="button" class="btn btn-refresh" (click)="loadMessages()">
+                  <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+                <button type="button" class="btn btn-debug" (click)="logState()" *ngIf="debug">
+                  <i class="fas fa-bug"></i> Debug
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let message of messages" [ngClass]="{'unread-row': message.status === 'unread'}">
+                    <td>
+                      <span class="status-badge" [ngClass]="message.status">
+                        {{ message.status }}
+                      </span>
+                    </td>
+                    <td>{{ message.name }}</td>
+                    <td><a href="mailto:{{ message.email }}">{{ message.email }}</a></td>
+                    <td>{{ message.subject }}</td>
+                    <td>{{ message.createdAt | date:'short' }}</td>
+                    <td>
+                      <div class="table-actions">
+                        <button type="button" class="btn btn-sm btn-view" (click)="viewMessage(message)">
+                          <i class="fas fa-eye"></i> View
+                        </button>
+                        <button type="button" class="btn btn-sm btn-delete" (click)="deleteMessage(message._id!)">
+                          <i class="fas fa-trash"></i> Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div *ngIf="activeTab === 'settings'">
+          <app-settings></app-settings>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
